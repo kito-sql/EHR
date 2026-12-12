@@ -8,13 +8,113 @@ Status: **milestone (b)**: (a) models, staff dashboard, roles and audit log, plu
 booking page (FR/AR/EN, RTL), patient links to cancel or reschedule, and the reception calendar with walk-in booking.
 Next: (c) reminders, (d) reports, (e) deployment & backups.
 
-## Where things are (development)
+## Getting started (development, Windows)
+
+Everything runs in Docker: you do **not** need Python or PostgreSQL installed.
+
+### A. First-time setup on a new machine
+
+1. **Install the tools**: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (WSL2 backend) and
+   [Git](https://git-scm.com/download/win). Open Docker Desktop once and finish its welcome screens.
+2. **Get the code**
+   ```powershell
+   git clone https://github.com/kito-sql/EHR.git
+   cd EHR
+   ```
+3. **Create your settings file**
+   ```powershell
+   copy .env.example .env
+   ```
+   Generate two random values (one for the secret key, one for the database password):
+   ```powershell
+   $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+   ```
+   Open `.env` in Notepad and paste them in place of `change-me` (`DJANGO_SECRET_KEY`) and
+   `change-me-too` (`POSTGRES_PASSWORD`). Never commit `.env`.
+4. **Build and prepare the database** (the first build takes a few minutes)
+   ```powershell
+   docker compose build
+   docker compose run --rm app python manage.py migrate
+   docker compose run --rm app python manage.py createcachetable
+   docker compose run --rm app python manage.py seed_fake_data
+   ```
+   `seed_fake_data` fills the database with **fake** doctors, patients and appointments. It refuses to run
+   unless debug mode is on in `.env`, so it can't run in production.
+5. **Create your own admin account**
+   ```powershell
+   docker compose run --rm app python manage.py createsuperuser
+   ```
+6. Continue with section B, step 3.
+
+### B. Daily use
+
+1. **Start Docker Desktop** and wait until the bottom-left corner says **"Engine running"**.
+2. **Open PowerShell in the project folder**, for example `cd C:\Users\kito\Desktop\Alpha`.
+3. **Start the app**
+   ```powershell
+   docker compose up -d
+   ```
+   This starts two containers: the database (`db`) and the web app (`app`).
+4. **Open it in the browser**
+
+   | What | Address | Login |
+   |---|---|---|
+   | Patient booking page | http://localhost:8000/ | none |
+   | Staff dashboard | http://localhost:8000/staff/ | `reception` / `dev-password-123` or `manager` / `dev-password-123` (fake dev accounts), or your superuser |
+   | Health check | http://localhost:8000/healthz | none |
+
+   In the staff dashboard, go to **Appointments → Calendar** for the day and week views, or **Quick booking**
+   for walk-ins.
+5. **Stop it when you're done**
+   ```powershell
+   docker compose down
+   ```
+   Your data is kept; `down` doesn't delete the database.
+
+### C. Useful commands
+
+| Task | Command |
+|---|---|
+| Run all tests (they need PostgreSQL; SQLite is not supported on purpose) | `docker compose run --rm app python manage.py test` |
+| Stress-test the double-booking guard | `docker compose run --rm -T app sh scripts/stress_concurrency.sh 40` |
+| Watch the app's log | `docker compose logs -f app` (Ctrl+C to stop watching) |
+| Reset the fake data | `docker compose run --rm app python manage.py seed_fake_data --reset` |
+| After changing models | `docker compose run --rm app python manage.py makemigrations`, then `migrate` |
+| After changing `requirements.txt` | `docker compose build`, then `docker compose up -d` |
+| Wipe everything, including the database | `docker compose down -v` (**deletes all data**) |
+
+Code changes take effect without a restart, because the dev server reloads by itself.
+
+### D. Trying it on your phone
+
+1. Find your PC's local IP address with `ipconfig` (for example `192.168.1.20`).
+2. In `.env`, add the IP to `DJANGO_ALLOWED_HOSTS`, for example `localhost,127.0.0.1,192.168.1.20`.
+3. In `compose.yml`, change `"127.0.0.1:8000:8000"` to `"8000:8000"`.
+4. Run `docker compose up -d`, then open `http://192.168.1.20:8000/` on the phone, which must be on the
+   same Wi-Fi.
+
+Undo the `compose.yml` change afterwards; it exposes the dev server to your whole network.
+
+### E. If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `docker` isn't recognized | Close and reopen PowerShell after installing Docker Desktop. |
+| "failed to connect to the docker API" | Docker Desktop isn't running. Start it and wait for "Engine running". |
+| Port 8000 already in use | Run `docker compose down`, or close whatever else is using port 8000. |
+| The page shows an error after pulling new code | Run `docker compose run --rm app python manage.py migrate`. |
+| You forgot the admin password | Run `docker compose run --rm app python manage.py changepassword <username>`. |
+
+This is the developer guide. A runbook for a non-technical IT person (deploying on a server, backups,
+restores, "SMS stopped sending") comes in milestone (e).
+
+## Where things are
 
 | URL | Who | What |
 |---|---|---|
-| http://localhost:8000/ | patients | booking page (redirects to `/fr/`, `/ar/` or `/en/` by browser language) |
+| `/` | patients | booking page (redirects to `/fr/`, `/ar/` or `/en/` by browser language) |
 | `/m/<code>` | patients | short link from SMS: view, cancel or reschedule one appointment |
-| http://localhost:8000/staff/ | staff | dashboard. *Appointments → Calendar* / *Quick booking* |
+| `/staff/` | staff | dashboard. *Appointments → Calendar* / *Quick booking* |
 | `/healthz` | monitoring | `{"status": "ok"}` when the app and database are up |
 
 ## Translations
@@ -29,35 +129,6 @@ docker compose run --rm app python manage.py compilemessages -l fr -l ar
 ```
 
 The compiled `.mo` files are committed, so a deployment needs no extra step.
-
-## Development quick start (Windows, macOS or Linux)
-
-Requires **Docker Desktop** only.
-
-```powershell
-copy .env.example .env              # then edit DJANGO_SECRET_KEY and POSTGRES_PASSWORD
-docker compose build
-docker compose run --rm app python manage.py makemigrations   # first time only, until migrations are committed
-docker compose run --rm app python manage.py migrate
-docker compose run --rm app python manage.py createcachetable
-docker compose run --rm app python manage.py seed_fake_data
-docker compose run --rm app python manage.py createsuperuser
-docker compose up
-```
-
-Open http://localhost:8000/staff/. Seeded dev logins: `reception` / `dev-password-123` and `manager` / `dev-password-123`.
-
-Run the tests (they need PostgreSQL; SQLite is not supported on purpose):
-
-```powershell
-docker compose run --rm app python manage.py test
-```
-
-Stress-test the double-booking guard (repeats the concurrent-booking tests N times):
-
-```powershell
-docker compose run --rm -T app sh scripts/stress_concurrency.sh 40
-```
 
 ## Project layout
 
