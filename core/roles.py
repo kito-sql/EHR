@@ -26,6 +26,7 @@ ROLE_PERMISSIONS: dict[str, dict[str, list[str]]] = {
         "scheduling.availabilityrule": ["view"],
         "scheduling.timeoff": ["view", "add", "change", "delete"],
         "scheduling.extrahours": ["view", "add", "change", "delete"],
+        "messaging.outboundmessage": ["view"],
     },
     MANAGER: {
         "patients.patient": ["view"],
@@ -35,6 +36,9 @@ ROLE_PERMISSIONS: dict[str, dict[str, list[str]]] = {
         "scheduling.availabilityrule": ["view"],
         "scheduling.timeoff": ["view"],
         "scheduling.extrahours": ["view"],
+        "messaging.outboundmessage": ["view"],
+        "messaging.reminderrule": ["view"],
+        "messaging.dispatcherheartbeat": ["view"],
         "core.clinicsettings": ["view"],
         "audit.auditevent": ["view"],
     },

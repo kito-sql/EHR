@@ -4,9 +4,10 @@ Appointment booking and SMS reminders for a single private clinic in Tunisia.
 It is companion software, **not a medical record**: it stores only the patient's name, mobile number and SMS
 language, plus the appointment's time, service, doctor and status.
 
-Status: **milestone (b)**: (a) models, staff dashboard, roles and audit log, plus (b) the slot engine, the public
-booking page (FR/AR/EN, RTL), patient links to cancel or reschedule, and the reception calendar with walk-in booking.
-Next: (c) reminders, (d) reports, (e) deployment & backups.
+Status: **milestone (c)**: (a) models, staff dashboard, roles and audit log; (b) the slot engine, the public
+booking page (FR/AR/EN, RTL), patient links to cancel or reschedule, and the reception calendar with walk-in booking;
+(c) SMS reminders through an outbox with a fake (console) SMS provider.
+Next: (d) reports, (e) deployment & backups.
 
 ## Getting started (development, Windows)
 
@@ -54,7 +55,8 @@ Everything runs in Docker: you do **not** need Python or PostgreSQL installed.
    ```powershell
    docker compose up -d
    ```
-   This starts two containers: the database (`db`) and the web app (`app`).
+   This starts three containers: the database (`db`), the web app (`app`) and the SMS dispatcher
+   (`dispatcher`, sends due reminders every minute).
 4. **Open it in the browser**
 
    | What | Address | Login |
@@ -78,6 +80,8 @@ Everything runs in Docker: you do **not** need Python or PostgreSQL installed.
 | Run all tests (they need PostgreSQL; SQLite is not supported on purpose) | `docker compose run --rm app python manage.py test` |
 | Stress-test the double-booking guard | `docker compose run --rm -T app sh scripts/stress_concurrency.sh 40` |
 | Watch the app's log | `docker compose logs -f app` (Ctrl+C to stop watching) |
+| Watch the "SMS" being sent (console provider: nothing really leaves the PC) | `docker compose logs -f dispatcher` |
+| Send due reminders once, by hand | `docker compose run --rm app python manage.py dispatch_messages` |
 | Reset the fake data | `docker compose run --rm app python manage.py seed_fake_data --reset` |
 | After changing models | `docker compose run --rm app python manage.py makemigrations`, then `migrate` |
 | After changing `requirements.txt` | `docker compose build`, then `docker compose up -d` |
@@ -115,7 +119,8 @@ restores, "SMS stopped sending") comes in milestone (e).
 | `/` | patients | booking page (redirects to `/fr/`, `/ar/` or `/en/` by browser language) |
 | `/m/<code>` | patients | short link from SMS: view, cancel or reschedule one appointment |
 | `/staff/` | staff | dashboard. *Appointments → Calendar* / *Quick booking* |
-| `/healthz` | monitoring | `{"status": "ok"}` when the app and database are up |
+| `/healthz` | monitoring | `{"status": "ok"}` when the app and database are up; `checks.dispatcher` is `stale` if reminders stopped being sent |
+| `/hooks/sms-status/<secret>/` | SMS gateway | delivery reports (only when `SMS_WEBHOOK_SECRET` is set) |
 
 ## Translations
 
@@ -140,6 +145,7 @@ The compiled `.mo` files are committed, so a deployment needs no extra step.
 | `patients/` | `Patient` (name, phone, SMS language) |
 | `scheduling/` | doctors, services, weekly availability, time off, appointments (with the double-booking constraint), slot engine (`slots.py`), booking operations (`services.py`), patient-link tokens, reception calendar |
 | `booking/` | public booking pages and patient links (templates in `booking/templates/booking/`) |
+| `messaging/` | SMS reminders: rules, outbox, planner (`planner.py`), SMS wording (`texts.py`), dispatcher, channels (`channels/`: console, generic HTTP gateway, WhatsApp placeholder) |
 
 ## Dependencies
 
@@ -169,6 +175,24 @@ to avoid extra packages.
   and a printable ticket) → completed, or no-show / cancelled (cancellation reason from a fixed list).
   "Book follow-up" on an appointment, a soft warning when a patient already has an appointment that day,
   one-off extra hours per doctor, and a printable day list (no phone numbers on paper).
+* **SMS reminders (outbox).** Saving an appointment plans its messages in the same database transaction
+  (`messaging/planner.py`): by default 24 h and 2 h before (*SMS reminders → Reminder rules*; an optional
+  booking confirmation is off by default because each SMS costs money). Messages are only sent between
+  08:00 and 20:00 (clinic settings): a reminder due at 07:00 goes out at 20:00 the evening before. Two
+  reminders less than 3 hours apart are merged into one. Moving an appointment replaces its reminders;
+  cancelling removes them, and a cancellation by the clinic (e.g. doctor absent) sends the patient a notice.
+* **Each SMS is sent once.** `dispatch_messages` (every minute in dev, every 2 minutes via a systemd timer
+  in production) takes a PostgreSQL lock, claims due messages with `FOR UPDATE SKIP LOCKED` and marks them
+  "sending" before calling the gateway. Errors that certainly did not reach the gateway are retried after
+  1, 5, 15 and 60 minutes. If the outcome is uncertain (timeout, crash mid-send) the message becomes
+  **unknown** and is never resent automatically: staff see it under *Outgoing messages*, and an admin can
+  resend it after checking with the patient. Message texts are never stored or logged; they are built at
+  send time and contain no service, diagnosis or specialty. The doctor's name appears only if it is enabled
+  both in clinic settings and on that doctor.
+* **SMS provider.** `SMS_BACKEND=console` in development. For a real gateway, `SMS_BACKEND=http` and the
+  `SMS_HTTP_*` variables (`.env.example`) map our request to the provider's API. The phone number and
+  text always go in the POST body, never in the URL. A provider-specific adapter can be added in
+  `messaging/channels/` if their API doesn't fit.
 * **Roles.** `Reception` (daily work), `Manager` (read-only + reports + audit log), Admin = superuser.
   Defined in `core/roles.py` and re-applied after every `migrate`.
 * **2FA.** Optional. Any staff member with an enrolled TOTP device must enter a code; groups listed in

@@ -29,5 +29,20 @@ services:
       db:
         condition: service_healthy
 
+  # Sends due SMS reminders every 60 s. In development SMS_BACKEND=console: nothing leaves the
+  # machine, each "sent" SMS is a log line (see: docker compose logs -f dispatcher).
+  dispatcher:
+    build:
+      context: .
+      args:
+        REQUIREMENTS: requirements-dev.txt
+    env_file: .env
+    command: python manage.py dispatch_messages --loop 60
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   dbdata:

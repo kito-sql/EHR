@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 02:22+0100\n"
+"POT-Creation-Date: 2026-12-12 18:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,179 +18,250 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
+#: audit/apps.py:7
 msgid "Audit log"
 msgstr "سجل التدقيق"
 
+#: audit/models.py:14 messaging/models.py:80 patients/models.py:28
+#: scheduling/models.py:218
 msgid "created"
 msgstr "أُنشئ"
 
+#: audit/models.py:15
 msgid "viewed"
 msgstr "اطُّلع عليه"
 
+#: audit/models.py:16
 msgid "changed"
 msgstr "عُدّل"
 
+#: audit/models.py:17
 msgid "status changed"
 msgstr "تغيّرت الحالة"
 
+#: audit/models.py:18 scheduling/models.py:164
 msgid "cancelled"
 msgstr "ملغى"
 
+#: audit/models.py:19
 msgid "rescheduled"
 msgstr "أُعيدت جدولته"
 
+#: audit/models.py:20
 msgid "deleted"
 msgstr "حُذف"
 
+#: audit/models.py:21
 msgid "merged"
 msgstr "دُمج"
 
+#: audit/models.py:22
 msgid "exported"
 msgstr "صُدّر"
 
+#: audit/models.py:23
 msgid "purged"
 msgstr "أُزيل"
 
+#: audit/models.py:24
 msgid "logged in"
 msgstr "تسجيل الدخول"
 
+#: audit/models.py:25
 msgid "failed login"
 msgstr "فشل تسجيل الدخول"
 
+#: audit/models.py:28
 msgid "staff"
 msgstr "الموظفون"
 
+#: audit/models.py:29 scheduling/models.py:176
 msgid "patient (via link)"
 msgstr "المريض (عبر الرابط)"
 
+#: audit/models.py:30
 msgid "system"
 msgstr "النظام"
 
+#: audit/models.py:32
 msgid "when"
 msgstr "متى"
 
+#: audit/models.py:34
 msgid "user"
 msgstr "المستخدم"
 
+#: audit/models.py:36
 msgid "actor"
 msgstr "المنفّذ"
 
+#: audit/models.py:37
 msgid "actor type"
 msgstr "نوع المنفّذ"
 
+#: audit/models.py:38
 msgid "action"
 msgstr "الإجراء"
 
+#: audit/models.py:39
 msgid "object type"
 msgstr "نوع العنصر"
 
+#: audit/models.py:40
 msgid "object id"
 msgstr "المعرّف"
 
+#: audit/models.py:41
 msgid "object"
 msgstr "العنصر"
 
+#: audit/models.py:42
 msgid "details"
 msgstr "التفاصيل"
 
+#: audit/models.py:43
 msgid "IP (hashed)"
 msgstr "IP (مُشفّر)"
 
+#: audit/models.py:47
 msgid "audit event"
 msgstr "حدث تدقيق"
 
+#: audit/models.py:48
 msgid "audit log"
 msgstr "سجل التدقيق"
 
+#: booking/apps.py:7
 msgid "Online booking"
 msgstr "الحجز عبر الإنترنت"
 
+#: booking/forms.py:18
 msgid "Full name"
 msgstr "الاسم واللقب"
 
+#: booking/forms.py:23 scheduling/admin_views.py:178
 msgid "Mobile number"
 msgstr "رقم الجوال"
 
+#: booking/forms.py:25
 msgid "Tunisian mobile, 8 digits, e.g. 22 123 456"
 msgstr "رقم جوال تونسي من 8 أرقام، مثال: 22 123 456"
 
+#: booking/forms.py:29
 msgid ""
 "I agree to receive SMS messages about this appointment (confirmation and "
 "reminders)."
 msgstr "أوافق على تلقي رسائل نصية بخصوص هذا الموعد (تأكيد وتذكير)."
 
+#: booking/forms.py:33
 msgid "Leave this field empty"
 msgstr "اترك هذا الحقل فارغًا"
 
+#: booking/forms.py:47
 msgid "Please enter your name."
 msgstr "يرجى إدخال اسمك."
 
+#: booking/templates/booking/_day_picker.html:3
 msgid "Day"
 msgstr "اليوم"
 
+#: booking/templates/booking/_day_picker.html:11
 #, python-format
 msgid "Times on %(day)s"
 msgstr "المواعيد المتاحة يوم %(day)s"
 
+#: booking/templates/booking/_day_picker.html:25
 msgid "No free times in the coming weeks. Please call the clinic."
 msgstr "لا توجد مواعيد متاحة في الأسابيع القادمة. يرجى الاتصال بالمصحة."
 
+#: booking/templates/booking/_steps.html:1
 msgid "Progress"
 msgstr "التقدّم"
 
+#: booking/templates/booking/_steps.html:2 scheduling/admin_views.py:181
+#: templates/admin/scheduling/print_day.html:18
 msgid "Service"
 msgstr "الخدمة"
 
+#: booking/templates/booking/_steps.html:3 scheduling/admin_views.py:182
 msgid "Doctor"
 msgstr "الطبيب"
 
+#: booking/templates/booking/_steps.html:4 scheduling/admin_views.py:184
+#: templates/admin/scheduling/print_day.html:18
 msgid "Time"
 msgstr "الوقت"
 
+#: booking/templates/booking/_steps.html:5
+#: booking/templates/booking/enter_details.html:5
 msgid "Your details"
 msgstr "بياناتك"
 
+#: booking/templates/booking/base.html:8
+#: booking/templates/booking/link_invalid.html:6
 msgid "Book an appointment"
 msgstr "حجز موعد"
 
+#: booking/templates/booking/base.html:14
 msgid "Language"
 msgstr "اللغة"
 
+#: booking/templates/booking/base.html:28
 msgid "Questions? Call the clinic:"
 msgstr "هل لديك سؤال؟ اتصل بالمصحة:"
 
+#: booking/templates/booking/base.html:29
 msgid ""
 "We only keep your name, mobile number and appointment details, to manage "
 "your appointment and send you reminders."
-msgstr "نحتفظ فقط باسمك ورقم جوالك وتفاصيل الموعد، لإدارة موعدك وإرسال التذكيرات إليك."
+msgstr ""
+"نحتفظ فقط باسمك ورقم جوالك وتفاصيل الموعد، لإدارة موعدك وإرسال التذكيرات "
+"إليك."
 
+#: booking/templates/booking/cancel_confirm.html:2
+#: booking/templates/booking/manage.html:17
 msgid "Cancel the appointment"
 msgstr "إلغاء الموعد"
 
+#: booking/templates/booking/cancel_confirm.html:4
+#: booking/templates/booking/choose_provider.html:4
+#: booking/templates/booking/choose_slot.html:4
+#: booking/templates/booking/enter_details.html:4
+#: booking/templates/booking/reschedule.html:4
+#: templates/admin/scheduling/ticket.html:12
 msgid "Back"
 msgstr "رجوع"
 
+#: booking/templates/booking/cancel_confirm.html:5
 msgid "Cancel the appointment?"
 msgstr "هل تريد إلغاء الموعد؟"
 
+#: booking/templates/booking/cancel_confirm.html:12
 msgid "Yes, cancel it"
 msgstr "نعم، ألغِ الموعد"
 
+#: booking/templates/booking/cancel_confirm.html:14
 msgid "No, keep my appointment"
 msgstr "لا، احتفظ بموعدي"
 
+#: booking/templates/booking/choose_provider.html:5
 msgid "Choose a doctor"
 msgstr "اختر الطبيب"
 
+#: booking/templates/booking/choose_provider.html:9
+#: booking/templates/booking/choose_slot.html:6
 msgid "First available doctor"
 msgstr "أول طبيب متاح"
 
+#: booking/templates/booking/choose_provider.html:10
 msgid "Shows the most free times"
 msgstr "يعرض أكبر عدد من المواعيد المتاحة"
 
+#: booking/templates/booking/choose_service.html:4
 msgid "What is your appointment for?"
 msgstr "ما سبب الموعد؟"
 
+#: booking/templates/booking/choose_service.html:10
 #, python-format
 msgid "%(minutes)s minute"
 msgid_plural "%(minutes)s minutes"
@@ -201,478 +272,991 @@ msgstr[3] "%(minutes)s دقائق"
 msgstr[4] "%(minutes)s دقيقة"
 msgstr[5] "%(minutes)s دقيقة"
 
+#: booking/templates/booking/choose_service.html:15
 msgid "Online booking is not available at the moment. Please call the clinic."
 msgstr "الحجز عبر الإنترنت غير متاح حاليًا. يرجى الاتصال بالمصحة."
 
+#: booking/templates/booking/choose_slot.html:5
 msgid "Choose a time"
 msgstr "اختر الوقت"
 
+#: booking/templates/booking/enter_details.html:33
 msgid "Confirm my appointment"
 msgstr "تأكيد موعدي"
 
+#: booking/templates/booking/link_invalid.html:2
 msgid "Link not valid"
 msgstr "رابط غير صالح"
 
+#: booking/templates/booking/link_invalid.html:4
 msgid "This link is no longer valid"
 msgstr "هذا الرابط لم يعد صالحًا"
 
+#: booking/templates/booking/link_invalid.html:5
 msgid ""
 "The appointment may already have taken place, or the link is incomplete. "
 "Please call the clinic if you need help."
-msgstr "ربما مضى موعد الزيارة، أو أن الرابط غير مكتمل. يرجى الاتصال بالمصحة إذا احتجت إلى مساعدة."
+msgstr ""
+"ربما مضى موعد الزيارة، أو أن الرابط غير مكتمل. يرجى الاتصال بالمصحة إذا "
+"احتجت إلى مساعدة."
 
+#: booking/templates/booking/manage.html:2
+#: booking/templates/booking/manage.html:6
 msgid "Your appointment"
 msgstr "موعدك"
 
+#: booking/templates/booking/manage.html:4
 msgid "Your appointment is booked. You will receive SMS reminders before it."
 msgstr "تم حجز موعدك. ستصلك رسائل تذكير نصية قبل الموعد."
 
+#: booking/templates/booking/manage.html:5
 msgid "Your appointment has been moved."
 msgstr "تم تغيير موعدك."
 
+#: booking/templates/booking/manage.html:14
 msgid "Keep this page: you can use it to cancel or move your appointment."
 msgstr "احتفظ بهذه الصفحة: يمكنك استخدامها لإلغاء موعدك أو تغييره."
 
+#: booking/templates/booking/manage.html:16
+#: booking/templates/booking/reschedule.html:2
+#: booking/templates/booking/reschedule.html:5
 msgid "Change the time"
 msgstr "تغيير الموعد"
 
+#: booking/templates/booking/manage.html:20
 msgid "Book a new appointment"
 msgstr "حجز موعد جديد"
 
+#: booking/templates/booking/reschedule.html:6
 msgid "Current time:"
 msgstr "الموعد الحالي:"
 
+#: booking/templates/booking/reschedule.html:11
 msgid "New time:"
 msgstr "الموعد الجديد:"
 
+#: booking/templates/booking/reschedule.html:12
 msgid "Confirm the new time"
 msgstr "تأكيد الموعد الجديد"
 
+#: booking/views.py:103
 msgid "Morning"
 msgstr "صباحًا"
 
+#: booking/views.py:103
 msgid "Afternoon"
 msgstr "بعد الظهر"
 
+#: booking/views.py:103
 msgid "Evening"
 msgstr "مساءً"
 
+#: booking/views.py:155 booking/views.py:264
 msgid "Sorry, this time is no longer available. Please choose another one."
 msgstr "عذرًا، هذا الوقت لم يعد متاحًا. يرجى اختيار وقت آخر."
 
+#: booking/views.py:162
 msgid "Too many attempts. Please try again later or call the clinic."
 msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقًا أو الاتصال بالمصحة."
 
+#: booking/views.py:164
 msgid "Something went wrong. Please try again."
 msgstr "حدث خطأ. يرجى المحاولة مرة أخرى."
 
+#: booking/views.py:179
 msgid "Sorry, someone just booked this time. Please choose another one."
 msgstr "عذرًا، حجز شخص آخر هذا الوقت للتو. يرجى اختيار وقت آخر."
 
+#: booking/views.py:182
 msgid ""
 "This phone number already has several upcoming appointments. Please call the "
 "clinic."
 msgstr "لهذا الرقم عدة مواعيد قادمة بالفعل. يرجى الاتصال بالمصحة."
 
+#: booking/views.py:245
 msgid "Your appointment has been cancelled."
 msgstr "تم إلغاء موعدك."
 
+#: config/settings.py:134
 msgid "French"
 msgstr "الفرنسية"
 
+#: config/settings.py:135
 msgid "Arabic"
 msgstr "العربية"
 
+#: config/settings.py:136
 msgid "English"
 msgstr "الإنجليزية"
 
+#: core/admin_site.py:8 core/admin_site.py:9
 msgid "Clinic dashboard"
 msgstr "لوحة تحكم المصحة"
 
+#: core/admin_site.py:10
 msgid "Reception"
 msgstr "الاستقبال"
 
+#: core/models.py:16
 msgid "staff user"
 msgstr "موظف"
 
+#: core/models.py:17
 msgid "staff users"
 msgstr "الموظفون"
 
+#: core/models.py:23
 msgid "clinic name"
 msgstr "اسم المصحة"
 
+#: core/models.py:25
 msgid "clinic phone (shown to patients)"
 msgstr "هاتف المصحة (يظهر للمرضى)"
 
+#: core/models.py:26
 msgid "Shown on the booking page and in cancellation messages. Optional."
 msgstr "يظهر في صفحة الحجز وفي رسائل الإلغاء. اختياري."
 
+#: core/models.py:29
 msgid "default language"
 msgstr "اللغة الافتراضية"
 
+#: core/models.py:34
 msgid "slot step (minutes)"
 msgstr "الفاصل بين المواعيد (دقائق)"
 
+#: core/models.py:35
 msgid "Spacing between proposed start times."
 msgstr "المدة بين أوقات البدء المقترحة."
 
+#: core/models.py:38
 msgid "booking horizon (days)"
 msgstr "مدى الحجز (أيام)"
 
+#: core/models.py:39
 msgid "How far ahead patients may book online."
 msgstr "إلى أي مدى مسبقًا يمكن للمرضى الحجز عبر الإنترنت."
 
+#: core/models.py:42
 msgid "minimum notice (minutes)"
 msgstr "الحد الأدنى للمهلة (دقائق)"
 
+#: core/models.py:43
 msgid "Patients cannot book online closer than this to the start time."
-msgstr "لا يمكن للمرضى الحجز عبر الإنترنت في وقت أقرب من هذه المهلة قبل الموعد."
+msgstr ""
+"لا يمكن للمرضى الحجز عبر الإنترنت في وقت أقرب من هذه المهلة قبل الموعد."
 
+#: core/models.py:47
 msgid "require SMS consent checkbox"
 msgstr "اشتراط خانة الموافقة على الرسائل النصية"
 
+#: core/models.py:48
 msgid ""
 "Patients must tick 'I agree to receive SMS about this appointment'. Ask the "
 "clinic's lawyer whether a notice alone is enough."
-msgstr "يجب على المرضى تحديد خانة «أوافق على تلقي رسائل نصية بخصوص هذا الموعد». استشر محامي المصحة لمعرفة ما إذا كان الإشعار وحده كافيًا."
+msgstr ""
+"يجب على المرضى تحديد خانة «أوافق على تلقي رسائل نصية بخصوص هذا الموعد». "
+"استشر محامي المصحة لمعرفة ما إذا كان الإشعار وحده كافيًا."
 
+#: core/models.py:53
 msgid "send SMS from"
 msgstr "إرسال الرسائل من الساعة"
 
+#: core/models.py:54
 msgid "send SMS until"
 msgstr "إرسال الرسائل حتى الساعة"
 
+#: core/models.py:56
 msgid "include doctor name in SMS"
 msgstr "تضمين اسم الطبيب في الرسائل"
 
+#: core/models.py:57
 msgid "Off by default for privacy. A doctor's name can reveal a specialty."
 msgstr "معطّل افتراضيًا حفاظًا على الخصوصية: قد يكشف اسم الطبيب عن التخصص."
 
+#: core/models.py:62
 msgid "keep appointment data for (months)"
 msgstr "مدة الاحتفاظ ببيانات المواعيد (أشهر)"
 
+#: core/models.py:63
 msgid ""
 "Older appointments are deleted by the purge job. Confirm this period with "
 "the clinic's lawyer."
 msgstr "تُحذف المواعيد الأقدم تلقائيًا. يجب تأكيد هذه المدة مع محامي المصحة."
 
+#: core/models.py:67 core/models.py:68
 msgid "clinic settings"
 msgstr "إعدادات المصحة"
 
+#: core/models.py:72
 msgid "Clinic settings"
 msgstr "إعدادات المصحة"
 
+#: core/otp.py:32
 msgid "Authenticator code (only if 2FA is enabled for you)"
 msgstr "رمز المصادقة (فقط إذا كانت المصادقة الثنائية مفعّلة لحسابك)"
 
+#: core/phone.py:34
 msgid "Enter a valid Tunisian mobile number (8 digits, e.g. 22 123 456)."
 msgstr "أدخل رقم جوال تونسيًا صحيحًا (8 أرقام، مثال: 22 123 456)."
 
+#: messaging/admin.py:28 messaging/models.py:74
+msgid "sent to"
+msgstr "أُرسل إلى"
+
+#: messaging/admin.py:44
+msgid ""
+"Send again (failed / unknown only, check first that it was not received)"
+msgstr "إعادة الإرسال (الفاشلة / غير المعروفة فقط، تحقق أولاً من عدم استلامها)"
+
+#: messaging/admin.py:51
+#, python-format
+msgid "%(n)d message(s) queued again."
+msgstr "أُعيدت %(n)d رسالة إلى قائمة الانتظار."
+
+#: messaging/apps.py:7
+msgid "SMS reminders"
+msgstr "تذكيرات SMS"
+
+#: messaging/models.py:25
+msgid "reminder before the appointment"
+msgstr "تذكير قبل الموعد"
+
+#: messaging/models.py:26
+msgid "confirmation right after booking or moving"
+msgstr "تأكيد مباشرة بعد الحجز أو التغيير"
+
+#: messaging/models.py:28
+msgid "name"
+msgstr "الاسم"
+
+#: messaging/models.py:29 messaging/models.py:67
+msgid "kind"
+msgstr "النوع"
+
+#: messaging/models.py:31
+msgid "minutes before the appointment"
+msgstr "دقائق قبل الموعد"
+
+#: messaging/models.py:32
+msgid "1440 = 24 hours, 120 = 2 hours. Ignored for confirmations."
+msgstr "1440 = 24 ساعة، 120 = ساعتان. لا يُستعمل للتأكيدات."
+
+#: messaging/models.py:34 messaging/models.py:68
+msgid "channel"
+msgstr "القناة"
+
+#: messaging/models.py:35 scheduling/models.py:29 scheduling/models.py:56
+msgid "active"
+msgstr "نشط"
+
+#: messaging/models.py:39
+msgid "reminder rule"
+msgstr "قاعدة تذكير"
+
+#: messaging/models.py:40
+msgid "reminder rules"
+msgstr "قواعد التذكير"
+
+#: messaging/models.py:48
+msgid "reminder"
+msgstr "تذكير"
+
+#: messaging/models.py:49
+msgid "confirmation"
+msgstr "تأكيد"
+
+#: messaging/models.py:50
+msgid "cancellation notice"
+msgstr "إشعار إلغاء"
+
+#: messaging/models.py:53
+msgid "waiting to be sent"
+msgstr "في انتظار الإرسال"
+
+#: messaging/models.py:54
+msgid "sending"
+msgstr "جارٍ الإرسال"
+
+#: messaging/models.py:55
+msgid "sent (accepted by the SMS gateway)"
+msgstr "أُرسلت (قبلتها بوابة الرسائل)"
+
+#: messaging/models.py:56
+msgid "delivered to the phone"
+msgstr "وصلت إلى الهاتف"
+
+#: messaging/models.py:57
+msgid "failed"
+msgstr "فشل"
+
+#: messaging/models.py:58
+msgid "not needed any more"
+msgstr "لم تعد ضرورية"
+
+#: messaging/models.py:59
+msgid "unknown: check before resending"
+msgstr "غير معروف: تحقق قبل إعادة الإرسال"
+
+#: messaging/models.py:63 scheduling/models.py:223
+msgid "appointment"
+msgstr "موعد"
+
+#: messaging/models.py:69
+msgid "language"
+msgstr "اللغة"
+
+#: messaging/models.py:70
+msgid "send at"
+msgstr "وقت الإرسال"
+
+#: messaging/models.py:71 scheduling/models.py:203
+msgid "status"
+msgstr "الحالة"
+
+#: messaging/models.py:72
+msgid "attempts"
+msgstr "المحاولات"
+
+#: messaging/models.py:73
+msgid "next attempt"
+msgstr "المحاولة القادمة"
+
+#: messaging/models.py:75
+msgid "SMS segments"
+msgstr "أجزاء الرسالة"
+
+#: messaging/models.py:76
+msgid "gateway message id"
+msgstr "معرّف الرسالة لدى البوابة"
+
+#: messaging/models.py:77
+msgid "last error"
+msgstr "آخر خطأ"
+
+#: messaging/models.py:78
+msgid "sent at"
+msgstr "أُرسلت في"
+
+#: messaging/models.py:79
+msgid "delivered at"
+msgstr "وصلت في"
+
+#: messaging/models.py:81 scheduling/models.py:219
+msgid "updated"
+msgstr "آخر تحديث"
+
+#: messaging/models.py:85
+msgid "outgoing message"
+msgstr "رسالة صادرة"
+
+#: messaging/models.py:86
+msgid "outgoing messages"
+msgstr "الرسائل الصادرة"
+
+#: messaging/models.py:110 messaging/models.py:111
+msgid "dispatcher status"
+msgstr "حالة الإرسال الآلي"
+
+#: messaging/texts.py:48
+msgid "today"
+msgstr "اليوم"
+
+#: messaging/texts.py:50
+msgid "tomorrow"
+msgstr "غدا"
+
+#: messaging/texts.py:51
+#, python-format
+msgid "on %(date)s"
+msgstr "يوم %(date)s"
+
+#: messaging/texts.py:70
+#, python-format
+msgid " with %(name)s"
+msgstr " مع %(name)s"
+
+#: messaging/texts.py:72
+#, python-format
+msgid ""
+"Reminder: appointment %(when)s at %(time)s at %(clinic)s%(doctor)s. Confirm "
+"or cancel: %(link)s"
+msgstr "تذكير: موعدك %(when)s على الساعة %(time)s في %(clinic)s%(doctor)s. للتأكيد أو الإلغاء: %(link)s"
+
+#: messaging/texts.py:74
+#, python-format
+msgid ""
+"Appointment %(when)s at %(time)s at %(clinic)s%(doctor)s. Confirm, move or "
+"cancel: %(link)s"
+msgstr "موعدك %(when)s على الساعة %(time)s في %(clinic)s%(doctor)s. للتأكيد أو التغيير أو الإلغاء: %(link)s"
+
+#: messaging/texts.py:76
+#, python-format
+msgid ""
+"Your appointment %(when)s at %(time)s at %(clinic)s is cancelled by the "
+"clinic. Book again: %(link)s"
+msgstr "تم إلغاء موعدك %(when)s على الساعة %(time)s في %(clinic)s من طرف العيادة. لحجز موعد جديد: %(link)s"
+
+#: patients/admin.py:21
 msgid "Merge selected patients into the oldest one"
 msgstr "دمج المرضى المحددين في أقدم سجل"
 
+#: patients/admin.py:25
 msgid "Select at least two patients to merge."
 msgstr "حدد مريضين على الأقل للدمج."
 
+#: patients/admin.py:40
 #, python-format
 msgid "Merged %(n)d patient(s) into %(name)s."
 msgstr "تم دمج %(n)d مريض في %(name)s."
 
+#: patients/apps.py:7
 msgid "Patients"
 msgstr "المرضى"
 
+#: patients/models.py:22
 msgid "full name"
 msgstr "الاسم واللقب"
 
+#: patients/models.py:24
 msgid "mobile phone"
 msgstr "الهاتف الجوال"
 
+#: patients/models.py:26 scheduling/admin_views.py:180
 msgid "SMS language"
 msgstr "لغة الرسائل"
 
+#: patients/models.py:32 scheduling/admin.py:176 scheduling/models.py:197
 msgid "patient"
 msgstr "مريض"
 
+#: patients/models.py:33
 msgid "patients"
 msgstr "المرضى"
 
+#: scheduling/admin.py:30
+msgid "extra hours (one-off dates)"
+msgstr "ساعات إضافية (تواريخ محددة)"
+
+#: scheduling/admin.py:61 scheduling/models.py:87
 msgid "day"
 msgstr "اليوم"
 
+#: scheduling/admin.py:65 templates/admin/scheduling/calendar.html:14
 msgid "Today"
 msgstr "اليوم"
 
+#: scheduling/admin.py:65
 msgid "Tomorrow"
 msgstr "غدًا"
 
+#: scheduling/admin.py:65
 msgid "Upcoming"
 msgstr "القادمة"
 
+#: scheduling/admin.py:65
 msgid "Past"
 msgstr "السابقة"
 
+#: scheduling/admin.py:99
 #, python-format
 msgid "%(n)d appointment(s) updated."
 msgstr "تم تحديث %(n)d موعد."
 
+#: scheduling/admin.py:102 scheduling/admin.py:127
 #, python-format
 msgid "%(n)d skipped (status change not allowed)."
 msgstr "تم تخطي %(n)d (تغيير الحالة غير مسموح)."
 
+#: scheduling/admin.py:111
+msgid "Cancellation reason"
+msgstr "سبب الإلغاء"
+
+#: scheduling/admin.py:116
+msgid "Cancel…"
+msgstr "إلغاء…"
+
+#: scheduling/admin.py:125
+#, python-format
+msgid "%(n)d appointment(s) cancelled."
+msgstr "تم إلغاء %(n)d موعد."
+
+#: scheduling/admin.py:133
+#: templates/admin/scheduling/appointment/cancel_reason.html:7
+msgid "Cancel appointments"
+msgstr "إلغاء المواعيد"
+
+#: scheduling/admin.py:148
+msgid "Please choose why the appointment is cancelled."
+msgstr "يرجى اختيار سبب الإلغاء."
+
+#: scheduling/admin.py:167
 msgid "Mark as confirmed"
 msgstr "تعيين كمؤكد"
 
-msgid "Mark as completed (patient came)"
-msgstr "تعيين كمكتمل (حضر المريض)"
+#: scheduling/admin.py:168
+msgid "Mark as arrived (gives a queue number)"
+msgstr "تسجيل الوصول (يعطي رقم انتظار)"
 
+#: scheduling/admin.py:169
+msgid "Mark as completed (patient seen)"
+msgstr "تسجيل كمنتهٍ (تمت المعاينة)"
+
+#: scheduling/admin.py:170
 msgid "Mark as no-show"
 msgstr "تعيين كغائب"
 
-msgid "Cancel"
-msgstr "إلغاء"
-
+#: scheduling/admin.py:180
 msgid "phone"
 msgstr "الهاتف"
 
+#: scheduling/admin_views.py:157
+#: templates/admin/scheduling/appointment/change_list.html:4
+#: templates/admin/scheduling/calendar.html:8
+#: templates/admin/scheduling/quick_booking.html:7
 msgid "Calendar"
 msgstr "التقويم"
 
+#: scheduling/admin_views.py:177
 msgid "Patient name"
 msgstr "اسم المريض"
 
+#: scheduling/admin_views.py:179
 msgid "8 digits, e.g. 22 123 456"
 msgstr "8 أرقام، مثال: 22 123 456"
 
+#: scheduling/admin_views.py:183
 msgid "Date"
 msgstr "التاريخ"
 
+#: scheduling/admin_views.py:186
 msgid "Source"
 msgstr "المصدر"
 
+#: scheduling/admin_views.py:192
+msgid "Book anyway (this patient already has an appointment that day)"
+msgstr "الحجز على أي حال (لهذا المريض موعد في نفس اليوم)"
+
+#: scheduling/admin_views.py:202 scheduling/models.py:271
 msgid "This doctor does not offer this service."
 msgstr "هذا الطبيب لا يقدّم هذه الخدمة."
 
+#: scheduling/admin_views.py:247
+msgid ""
+"This patient already has an appointment on this day. Tick 'Book anyway' to "
+"add another one."
+msgstr "لهذا المريض موعد في هذا اليوم. ضع علامة على «الحجز على أي حال» لإضافة موعد آخر."
+
+#: scheduling/admin_views.py:258 scheduling/models.py:238
+#: scheduling/models.py:295
 msgid "This doctor already has an appointment at that time."
 msgstr "لدى هذا الطبيب موعد آخر في هذا الوقت."
 
+#: scheduling/admin_views.py:262
 #, python-format
 msgid "Appointment booked: %(when)s with %(doctor)s."
 msgstr "تم حجز الموعد: %(when)s مع %(doctor)s."
 
+#: scheduling/admin_views.py:270
+#: templates/admin/scheduling/appointment/change_list.html:5
+#: templates/admin/scheduling/quick_booking.html:8
 msgid "Quick booking"
 msgstr "حجز سريع"
 
+#: scheduling/apps.py:7
 msgid "Appointments"
 msgstr "المواعيد"
 
+#: scheduling/models.py:22
 msgid "name (French)"
 msgstr "الاسم (بالفرنسية)"
 
+#: scheduling/models.py:23
 msgid "name (Arabic)"
 msgstr "الاسم (بالعربية)"
 
+#: scheduling/models.py:24
 msgid "name (English)"
 msgstr "الاسم (بالإنجليزية)"
 
+#: scheduling/models.py:26
 msgid "duration (minutes)"
 msgstr "المدة (دقائق)"
 
+#: scheduling/models.py:28
 msgid "bookable online"
 msgstr "قابل للحجز عبر الإنترنت"
 
-msgid "active"
-msgstr "نشط"
-
+#: scheduling/models.py:30 scheduling/models.py:61
 msgid "display order"
 msgstr "ترتيب العرض"
 
+#: scheduling/models.py:34 scheduling/models.py:200
 msgid "service"
 msgstr "خدمة"
 
+#: scheduling/models.py:35
 msgid "services"
 msgstr "الخدمات"
 
+#: scheduling/models.py:54
 msgid "display name"
 msgstr "الاسم المعروض"
 
+#: scheduling/models.py:54
 msgid "e.g. \"Dr. Ben Ali\""
 msgstr "مثال: «د. بن علي»"
 
+#: scheduling/models.py:55
 msgid "services offered"
 msgstr "الخدمات المقدّمة"
 
+#: scheduling/models.py:58
 msgid "may appear in SMS"
 msgstr "يمكن أن يظهر في الرسائل"
 
+#: scheduling/models.py:59
 msgid ""
 "Only used if 'include doctor name in SMS' is also on in clinic settings."
-msgstr "يُستخدم فقط إذا كان خيار «تضمين اسم الطبيب في الرسائل» مفعّلًا أيضًا في إعدادات المصحة."
+msgstr ""
+"يُستخدم فقط إذا كان خيار «تضمين اسم الطبيب في الرسائل» مفعّلًا أيضًا في إعدادات "
+"المصحة."
 
+#: scheduling/models.py:65 scheduling/models.py:85 scheduling/models.py:115
+#: scheduling/models.py:140 scheduling/models.py:199
 msgid "doctor"
 msgstr "طبيب"
 
+#: scheduling/models.py:66
 msgid "doctors"
 msgstr "الأطباء"
 
+#: scheduling/models.py:76
 msgid "Monday"
 msgstr "الإثنين"
 
+#: scheduling/models.py:77
 msgid "Tuesday"
 msgstr "الثلاثاء"
 
+#: scheduling/models.py:78
 msgid "Wednesday"
 msgstr "الأربعاء"
 
+#: scheduling/models.py:79
 msgid "Thursday"
 msgstr "الخميس"
 
+#: scheduling/models.py:80
 msgid "Friday"
 msgstr "الجمعة"
 
+#: scheduling/models.py:81
 msgid "Saturday"
 msgstr "السبت"
 
+#: scheduling/models.py:82
 msgid "Sunday"
 msgstr "الأحد"
 
+#: scheduling/models.py:88 scheduling/models.py:118 scheduling/models.py:143
 msgid "from"
 msgstr "من"
 
+#: scheduling/models.py:89 scheduling/models.py:119 scheduling/models.py:144
 msgid "until"
 msgstr "إلى"
 
+#: scheduling/models.py:90
 msgid "valid from"
 msgstr "صالح من"
 
+#: scheduling/models.py:91
 msgid "valid until"
 msgstr "صالح حتى"
 
+#: scheduling/models.py:91
 msgid "Empty = no end date."
 msgstr "فارغ = بدون تاريخ انتهاء."
 
+#: scheduling/models.py:95 scheduling/models.py:96
 msgid "weekly availability"
 msgstr "التوفر الأسبوعي"
 
+#: scheduling/models.py:116
 msgid "Leave empty to close the whole clinic (e.g. public holiday)."
 msgstr "اتركه فارغًا لإغلاق المصحة بالكامل (مثل عطلة رسمية)."
 
+#: scheduling/models.py:120 scheduling/models.py:145
 msgid "internal note"
 msgstr "ملاحظة داخلية"
 
+#: scheduling/models.py:124
 msgid "time off / closure"
 msgstr "غياب / إغلاق"
 
+#: scheduling/models.py:125
 msgid "time off / closures"
 msgstr "الغيابات / الإغلاقات"
 
+#: scheduling/models.py:129
 msgid "Whole clinic"
 msgstr "المصحة بالكامل"
 
+#: scheduling/models.py:142
+msgid "date"
+msgstr "التاريخ"
+
+#: scheduling/models.py:149 scheduling/models.py:150
+msgid "extra hours"
+msgstr "ساعات إضافية"
+
+#: scheduling/models.py:161 templates/admin/scheduling/calendar.html:68
 msgid "booked"
 msgstr "محجوز"
 
+#: scheduling/models.py:162 templates/admin/scheduling/calendar.html:69
 msgid "confirmed"
 msgstr "مؤكد"
 
+#: scheduling/models.py:163 templates/admin/scheduling/calendar.html:70
+msgid "arrived (waiting)"
+msgstr "وصل (في الانتظار)"
+
+#: scheduling/models.py:165 templates/admin/scheduling/calendar.html:72
 msgid "no-show"
 msgstr "غائب"
 
+#: scheduling/models.py:166 templates/admin/scheduling/calendar.html:71
 msgid "completed"
 msgstr "مكتمل"
 
+#: scheduling/models.py:169
 msgid "online booking"
 msgstr "حجز عبر الإنترنت"
 
+#: scheduling/models.py:170
 msgid "reception (phone)"
 msgstr "الاستقبال (هاتف)"
 
+#: scheduling/models.py:171
 msgid "walk-in"
 msgstr "حضور مباشر"
 
+#: scheduling/models.py:175
+msgid "patient request"
+msgstr "طلب المريض"
+
+#: scheduling/models.py:177
+msgid "clinic decision"
+msgstr "قرار العيادة"
+
+#: scheduling/models.py:178
+msgid "doctor absent"
+msgstr "غياب الطبيب"
+
+#: scheduling/models.py:179
+msgid "duplicate booking"
+msgstr "حجز مكرر"
+
+#: scheduling/models.py:180
+msgid "other"
+msgstr "أخرى"
+
+#: scheduling/models.py:201
 msgid "start"
 msgstr "البداية"
 
+#: scheduling/models.py:202
 msgid "end"
 msgstr "النهاية"
 
+#: scheduling/models.py:202
 msgid "Computed from the service duration."
 msgstr "تُحسب من مدة الخدمة."
 
-msgid "status"
-msgstr "الحالة"
-
+#: scheduling/models.py:204
 msgid "source"
 msgstr "المصدر"
 
+#: scheduling/models.py:208
 msgid "created by"
 msgstr "أنشأه"
 
+#: scheduling/models.py:211
 msgid "cancelled at"
 msgstr "أُلغي في"
 
-msgid "updated"
-msgstr "آخر تحديث"
+#: scheduling/models.py:213
+msgid "cancellation reason"
+msgstr "سبب الإلغاء"
 
-msgid "appointment"
-msgstr "موعد"
+#: scheduling/models.py:215
+msgid "arrived at"
+msgstr "وقت الوصول"
 
+#: scheduling/models.py:217
+msgid "queue number"
+msgstr "رقم الانتظار"
+
+#: scheduling/models.py:224
 msgid "appointments"
 msgstr "المواعيد"
 
+#: scheduling/models.py:277
 #, python-format
 msgid "Cannot change status from %(old)s to %(new)s."
 msgstr "لا يمكن تغيير الحالة من %(old)s إلى %(new)s."
 
+#: scheduling/models.py:345
 msgid "patient link"
 msgstr "رابط المريض"
 
+#: scheduling/models.py:346
 msgid "patient links"
 msgstr "روابط المرضى"
 
+#: templates/admin/login_otp.html:7
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
 msgstr[0] ""
 msgstr[1] ""
 
+#: templates/admin/login_otp.html:16
 #, python-format
 msgid ""
 "You are authenticated as %(username)s, but are not authorized to access this "
 "page. If two-factor authentication is required for your account, ask the "
 "administrator to enrol a device, then log in again with a code."
-msgstr "أنت مسجّل الدخول باسم %(username)s، لكن ليس لديك صلاحية الوصول إلى هذه الصفحة. إذا كانت المصادقة الثنائية مطلوبة لحسابك، فاطلب من المسؤول تسجيل جهاز، ثم سجّل الدخول مجددًا باستخدام رمز."
+msgstr ""
+"أنت مسجّل الدخول باسم %(username)s، لكن ليس لديك صلاحية الوصول إلى هذه "
+"الصفحة. إذا كانت المصادقة الثنائية مطلوبة لحسابك، فاطلب من المسؤول تسجيل "
+"جهاز، ثم سجّل الدخول مجددًا باستخدام رمز."
 
+#: templates/admin/login_otp.html:38
 msgid "Log in"
 msgstr ""
 
+#: templates/admin/scheduling/appointment/cancel_reason.html:5
+#: templates/admin/scheduling/calendar.html:6
+#: templates/admin/scheduling/quick_booking.html:5
 msgid "Home"
 msgstr ""
 
+#: templates/admin/scheduling/appointment/cancel_reason.html:11
+msgid ""
+"These appointments will be cancelled. The time becomes free for other "
+"patients."
+msgstr "سيتم إلغاء هذه المواعيد ويصبح الوقت متاحا لمرضى آخرين."
+
+#: templates/admin/scheduling/appointment/cancel_reason.html:24
+msgid "Cancel these appointments"
+msgstr "إلغاء هذه المواعيد"
+
+#: templates/admin/scheduling/appointment/cancel_reason.html:25
+msgid "Go back"
+msgstr "رجوع"
+
+#: templates/admin/scheduling/appointment/change_form.html:5
+msgid "Book follow-up"
+msgstr "حجز موعد متابعة"
+
+#: templates/admin/scheduling/appointment/change_form.html:6
+msgid "Print ticket"
+msgstr "طباعة التذكرة"
+
+#: templates/admin/scheduling/calendar.html:16
 msgid "Week of"
 msgstr "أسبوع"
 
+#: templates/admin/scheduling/calendar.html:20
 msgid "Day (all doctors)"
 msgstr "يوم (كل الأطباء)"
 
+#: templates/admin/scheduling/calendar.html:21
 msgid "Week (one doctor)"
 msgstr "أسبوع (طبيب واحد)"
 
+#: templates/admin/scheduling/calendar.html:26
 msgid "Show"
 msgstr "عرض"
 
+#: templates/admin/scheduling/calendar.html:28
+msgid "Print day list"
+msgstr "طباعة قائمة اليوم"
+
+#: templates/admin/scheduling/calendar.html:29
 msgid "+ Walk-in"
 msgstr "+ حضور مباشر"
 
+#: templates/admin/scheduling/calendar.html:57
 msgid "Book this time"
 msgstr "احجز هذا الوقت"
 
+#: templates/admin/scheduling/calendar.html:75
 msgid "No active doctors. Add one under Doctors."
 msgstr "لا يوجد أطباء نشطون. أضف طبيبًا من قسم الأطباء."
 
+#: templates/admin/scheduling/print_day.html:6
+msgid "Day list"
+msgstr "قائمة اليوم"
+
+#: templates/admin/scheduling/print_day.html:11
+#: templates/admin/scheduling/ticket.html:11
+msgid "Print"
+msgstr "طباعة"
+
+#: templates/admin/scheduling/print_day.html:12
+msgid "Back to calendar"
+msgstr "العودة إلى التقويم"
+
+#: templates/admin/scheduling/print_day.html:18
+msgid "Patient"
+msgstr "المريض"
+
+#: templates/admin/scheduling/print_day.html:18
+msgid "Status"
+msgstr "الحالة"
+
+#: templates/admin/scheduling/print_day.html:18
+msgid "No."
+msgstr "رقم"
+
+#: templates/admin/scheduling/print_day.html:27
+msgid "No appointments on this day."
+msgstr "لا توجد مواعيد في هذا اليوم."
+
+#: templates/admin/scheduling/quick_booking.html:13
+#, python-format
+msgid "Follow-up booking for %(name)s."
+msgstr "موعد متابعة لـ %(name)s."
+
+#: templates/admin/scheduling/quick_booking.html:15
 msgid ""
 "For phone calls and walk-ins. An existing patient with the same name and "
 "number is reused. Staff may book outside the normal hours; overlapping "
 "appointments are always refused."
-msgstr "للمكالمات الهاتفية والحضور المباشر. يُعاد استخدام سجل المريض إذا تطابق الاسم والرقم. يمكن للموظفين الحجز خارج الأوقات المعتادة، لكن المواعيد المتداخلة تُرفض دائمًا."
+msgstr ""
+"للمكالمات الهاتفية والحضور المباشر. يُعاد استخدام سجل المريض إذا تطابق الاسم "
+"والرقم. يمكن للموظفين الحجز خارج الأوقات المعتادة، لكن المواعيد المتداخلة "
+"تُرفض دائمًا."
 
+#: templates/admin/scheduling/quick_booking.html:21
+msgid "Same-day appointments of this patient"
+msgstr "مواعيد هذا المريض في نفس اليوم"
+
+#: templates/admin/scheduling/quick_booking.html:40
 msgid "Book"
 msgstr "حجز"
+
+#: templates/admin/scheduling/ticket.html:6
+msgid "Ticket"
+msgstr "تذكرة"
+
+#: templates/admin/scheduling/ticket.html:16
+msgid "Your number"
+msgstr "رقمك"
+
+#: templates/admin/scheduling/ticket.html:21
+msgid "Please wait until your number is called."
+msgstr "يرجى الانتظار حتى يُنادى رقمك."

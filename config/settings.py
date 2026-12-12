@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "patients",
     "scheduling",
     "booking",
+    "messaging",
 ]
 
 MIDDLEWARE = [
@@ -200,3 +201,49 @@ LOGGING = {
         "django.db.backends": {"level": "WARNING"},
     },
 }
+
+# --- Messaging (SMS reminders) -----------------------------------------------------------------
+
+# Public address of the site, used in links inside SMS (no trailing slash).
+PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+
+# Channel name -> class. "sms" uses SMS_BACKEND: "console" (development, nothing is sent) or "http".
+_SMS_BACKENDS = {
+    "console": "messaging.channels.console.ConsoleChannel",
+    "http": "messaging.channels.http_sms.HttpSmsChannel",
+}
+SMS_BACKEND = env("SMS_BACKEND", "console")
+if SMS_BACKEND not in _SMS_BACKENDS:
+    raise ImproperlyConfigured(f"SMS_BACKEND must be one of {sorted(_SMS_BACKENDS)}")
+MESSAGE_CHANNELS = {
+    "sms": _SMS_BACKENDS[SMS_BACKEND],
+    "whatsapp": "messaging.channels.whatsapp.WhatsAppChannel",
+}
+SMS_CONSOLE_SHOW_BODY = env_bool("SMS_CONSOLE_SHOW_BODY", False)  # dev only, needs DEBUG too
+
+SMS_HTTP = {
+    "URL": env("SMS_HTTP_URL"),
+    "FORMAT": env("SMS_HTTP_FORMAT", "json"),
+    "AUTH_HEADER": env("SMS_HTTP_AUTH_HEADER"),
+    "AUTH_VALUE": env("SMS_HTTP_AUTH_VALUE"),
+    "FIELD_TO": env("SMS_HTTP_FIELD_TO", "to"),
+    "FIELD_TEXT": env("SMS_HTTP_FIELD_TEXT", "text"),
+    "FIELD_SENDER": env("SMS_HTTP_FIELD_SENDER", "from"),
+    "SENDER_ID": env("SMS_SENDER_ID"),
+    "FIELD_REF": env("SMS_HTTP_FIELD_REF", "reference"),
+    "TO_FORMAT": env("SMS_HTTP_TO_FORMAT", "e164"),
+    "RESPONSE_ID": env("SMS_HTTP_RESPONSE_ID", "message_id"),
+    "TIMEOUT": int(env("SMS_HTTP_TIMEOUT", "15")),
+}
+
+# Delivery reports from the gateway: /hooks/sms-status/<SECRET>/
+SMS_WEBHOOK = {
+    "SECRET": env("SMS_WEBHOOK_SECRET"),
+    "ID_FIELD": env("SMS_WEBHOOK_ID_FIELD", "message_id"),
+    "STATUS_FIELD": env("SMS_WEBHOOK_STATUS_FIELD", "status"),
+    "DELIVERED": [s.lower() for s in env_list("SMS_WEBHOOK_DELIVERED", "delivered,delivrd,success")],
+    "FAILED": [s.lower() for s in env_list("SMS_WEBHOOK_FAILED", "failed,undelivered,undeliv,rejected,rejectd,expired")],
+}
+
+# /healthz reports the dispatcher as stale if it has not completed a run for this long.
+DISPATCHER_STALE_MINUTES = int(env("DISPATCHER_STALE_MINUTES", "15"))
