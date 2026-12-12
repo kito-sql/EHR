@@ -25,6 +25,7 @@
     </select>
     <button type="submit" class="button">{% translate "Show" %}</button>
   </form>
+  <a class="button" href="{% url 'admin:scheduling_appointment_print_day' %}?date={{ day|date:'Y-m-d' }}{% if mode == "week" and provider %}&amp;provider={{ provider.pk }}{% endif %}" target="_blank" rel="noopener">{% translate "Print day list" %}</a>
   {% if can_add %}<a class="button default" href="{{ quick_url }}?date={{ day|date:'Y-m-d' }}&amp;source=walk_in">{% translate "+ Walk-in" %}</a>{% endif %}
 </div>
 
@@ -46,7 +47,7 @@
           <td class="cal-block" rowspan="{{ cell.block.rowspan }}">
             {% for a in cell.block.appointments %}
             <a class="appt st-{{ a.status }}" href="{% url 'admin:scheduling_appointment_change' a.pk %}">
-              <span class="t">{{ a.start_at|time:"H:i" }}–{{ a.end_at|time:"H:i" }}</span>
+              <span class="t">{{ a.start_at|time:"H:i" }}–{{ a.end_at|time:"H:i" }}{% if a.queue_number %} · #{{ a.queue_number }}{% endif %}</span>
               <span class="n">{{ a.patient.full_name }}</span>
               <span class="s">{{ a.service.name }} · {{ a.get_status_display }}</span>
             </a>
@@ -66,6 +67,7 @@
 <p class="cal-legend">
   <span class="appt st-booked">{% translate "booked" %}</span>
   <span class="appt st-confirmed">{% translate "confirmed" %}</span>
+  <span class="appt st-arrived">{% translate "arrived (waiting)" %}</span>
   <span class="appt st-completed">{% translate "completed" %}</span>
   <span class="appt st-no_show">{% translate "no-show" %}</span>
 </p>

@@ -17,10 +17,14 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from audit.models import AuditEvent
+from audit.services import log_event
 from core.models import ClinicSettings
 from core.phone import normalize_tn_mobile
-from scheduling.models import Appointment, AvailabilityRule, Provider, Service, TimeOff
+from patients.models import Patient, clean_name
+from scheduling.models import Appointment, AvailabilityRule, ExtraHours, Provider, Service, TimeOff
 from scheduling.services import SlotTaken, book_appointment
+from scheduling.slots import working_windows
 
 
 # --- calendar grid -------------------------------------------------------------------------------
@@ -72,17 +76,19 @@ def build_calendar(columns: list[Column], step_minutes: int) -> list[datetime]:
                                start_at__lt=range_end, end_at__gt=range_start)
     )
 
-    def rules_for(col: Column):
-        return [
-            r for r in rules
-            if r.provider_id == col.provider.pk and r.weekday == col.day.weekday()
-            and not (r.valid_from and col.day < r.valid_from) and not (r.valid_until and col.day > r.valid_until)
-        ]
+    extras = list(ExtraHours.objects.filter(provider_id__in=provider_ids, date__gte=first_day, date__lte=last_day))
+
+    def windows_for(col: Column) -> list[tuple[time, time]]:
+        return working_windows(
+            col.day,
+            [r for r in rules if r.provider_id == col.provider.pk],
+            [e for e in extras if e.provider_id == col.provider.pk],
+        )
 
     # Visible hours: union of working windows and appointments, default 08:00-18:00.
     open_t, close_t = time(8, 0), time(18, 0)
-    starts = [r.start_time for c in columns for r in rules_for(c)] + [timezone.localtime(a.start_at).time() for a in appts]
-    ends = [r.end_time for c in columns for r in rules_for(c)] + [timezone.localtime(a.end_at).time() for a in appts]
+    starts = [w[0] for c in columns for w in windows_for(c)] + [timezone.localtime(a.start_at).time() for a in appts]
+    ends = [w[1] for c in columns for w in windows_for(c)] + [timezone.localtime(a.end_at).time() for a in appts]
     if starts:
         open_t = min(starts)
         close_t = max(ends)
@@ -91,7 +97,7 @@ def build_calendar(columns: list[Column], step_minutes: int) -> list[datetime]:
     row_offsets = [timedelta(minutes=open_minutes) + i * step for i in range(row_count)]
 
     for col in columns:
-        col_rules = rules_for(col)
+        col_windows = windows_for(col)
         col_off = [t for t in time_off if t.provider_id in (None, col.provider.pk)]
         col_appts = [a for a in appts if a.provider_id == col.provider.pk
                      and timezone.localtime(a.start_at).date() == col.day]
@@ -115,8 +121,8 @@ def build_calendar(columns: list[Column], step_minutes: int) -> list[datetime]:
                 block_end = max(a.end_at for a in here)
                 cells.append(Cell("block", block=current, start=row_start))
                 continue
-            working = any(_local(col.day, r.start_time) <= row_start and row_end <= _local(col.day, r.end_time)
-                          for r in col_rules)
+            working = any(_local(col.day, w_start) <= row_start and row_end <= _local(col.day, w_end)
+                          for w_start, w_end in col_windows)
             off = any(t.start_at < row_end and row_start < t.end_at for t in col_off)
             cells.append(Cell("open" if working and not off else "closed", start=row_start, provider_id=col.provider.pk))
         col.cells = cells
@@ -181,6 +187,10 @@ class QuickBookingForm(forms.Form):
         choices=[(Appointment.Source.RECEPTION, Appointment.Source.RECEPTION.label),
                  (Appointment.Source.WALK_IN, Appointment.Source.WALK_IN.label)],
     )
+    # Shown only after a same-day warning: reception confirms a second appointment that day on purpose.
+    confirm_same_day = forms.BooleanField(
+        label=gettext_lazy("Book anyway (this patient already has an appointment that day)"), required=False,
+    )
 
     def clean_phone(self):
         return normalize_tn_mobile(self.cleaned_data["phone"])
@@ -193,6 +203,18 @@ class QuickBookingForm(forms.Form):
         return data
 
 
+def same_day_appointments(full_name: str, phone_e164: str, day: date) -> list[Appointment]:
+    """Active appointments of the same patient (same name + phone) on `day`. Used for a soft warning."""
+    return list(
+        Appointment.objects.filter(
+            patient__phone_e164=phone_e164,
+            patient__full_name__iexact=clean_name(full_name),
+            status__in=Appointment.ACTIVE_STATUSES,
+            start_at__date=day,
+        ).select_related("provider").order_by("start_at")
+    )
+
+
 def quick_booking_view(model_admin, request):
     if not model_admin.has_add_permission(request):
         raise PermissionDenied
@@ -203,34 +225,91 @@ def quick_booking_view(model_admin, request):
         "day": request.GET.get("date") or now.date().isoformat(),
         "start_time": request.GET.get("time") or rounded.strftime("%H:%M"),
         "provider": request.GET.get("provider"),
+        "service": request.GET.get("service"),
         "source": request.GET.get("source") or Appointment.Source.RECEPTION,
         "language": clinic.default_language,
     }
+    # Follow-up booking: "?patient=<id>" pre-fills the patient's name, phone and SMS language.
+    follow_up_patient = None
+    if request.GET.get("patient", "").isdigit():
+        follow_up_patient = Patient.objects.filter(pk=int(request.GET["patient"])).first()
+        if follow_up_patient:
+            initial.update(full_name=follow_up_patient.full_name, phone=follow_up_patient.phone_e164,
+                           language=follow_up_patient.preferred_language)
+
     form = QuickBookingForm(request.POST or None, initial=initial)
+    same_day: list[Appointment] = []
     if request.method == "POST" and form.is_valid():
         d = form.cleaned_data
         start = timezone.make_aware(datetime.combine(d["day"], d["start_time"]), timezone.get_current_timezone())
-        try:
-            result = book_appointment(
-                full_name=d["full_name"], phone=d["phone"], language=d["language"],
-                service=d["service"], providers=[d["provider"]], start=start, source=d["source"],
-                actor=request.user, request=request,
-                enforce_booking_window=False, require_free_slot=False,
-            )
-        except SlotTaken:
-            form.add_error("start_time", _("This doctor already has an appointment at that time."))
-        except ValidationError as exc:
-            form.add_error("phone", exc)
+        same_day = same_day_appointments(d["full_name"], d["phone"], d["day"])
+        if same_day and not d["confirm_same_day"]:
+            form.add_error(None, _("This patient already has an appointment on this day. "
+                                   "Tick 'Book anyway' to add another one."))
         else:
-            messages.success(request, _("Appointment booked: %(when)s with %(doctor)s.") % {
-                "when": timezone.localtime(result.appointment.start_at).strftime("%d/%m %H:%M"),
-                "doctor": result.appointment.provider.display_name,
-            })
-            return redirect(reverse("admin:scheduling_appointment_calendar") + f"?date={d['day'].isoformat()}")
+            try:
+                result = book_appointment(
+                    full_name=d["full_name"], phone=d["phone"], language=d["language"],
+                    service=d["service"], providers=[d["provider"]], start=start, source=d["source"],
+                    actor=request.user, request=request,
+                    enforce_booking_window=False, require_free_slot=False,
+                )
+            except SlotTaken:
+                form.add_error("start_time", _("This doctor already has an appointment at that time."))
+            except ValidationError as exc:
+                form.add_error("phone", exc)
+            else:
+                messages.success(request, _("Appointment booked: %(when)s with %(doctor)s.") % {
+                    "when": timezone.localtime(result.appointment.start_at).strftime("%d/%m %H:%M"),
+                    "doctor": result.appointment.provider.display_name,
+                })
+                return redirect(reverse("admin:scheduling_appointment_calendar") + f"?date={d['day'].isoformat()}")
     context = {
         **model_admin.admin_site.each_context(request),
         "opts": model_admin.model._meta,
         "title": _("Quick booking"),
         "form": form,
+        "same_day": same_day,
+        "follow_up_patient": follow_up_patient,
     }
     return TemplateResponse(request, "admin/scheduling/quick_booking.html", context)
+
+
+# --- printing: day list and waiting-room ticket --------------------------------------------------
+
+
+def print_day_view(model_admin, request):
+    """Printable list of the day's appointments (all doctors, or one). Name, time and service only:
+    no phone numbers on paper that may lie around the reception desk."""
+    if not model_admin.has_view_permission(request):
+        raise PermissionDenied
+    try:
+        day = date.fromisoformat(request.GET.get("date", ""))
+    except ValueError:
+        day = timezone.localdate()
+    appts = (
+        Appointment.objects.filter(start_at__date=day, status__in=Appointment.ACTIVE_STATUSES)
+        .select_related("patient", "provider", "service")
+        .order_by("provider__display_order", "provider__display_name", "start_at")
+    )
+    provider = None
+    if request.GET.get("provider", "").isdigit():
+        provider = Provider.objects.filter(pk=int(request.GET["provider"])).first()
+        appts = appts.filter(provider=provider)
+    groups: dict[Provider, list[Appointment]] = {}
+    for a in appts:
+        groups.setdefault(a.provider, []).append(a)
+    log_event(AuditEvent.Action.EXPORT, request=request, object_repr=f"day list {day.isoformat()}")
+    return TemplateResponse(request, "admin/scheduling/print_day.html", {
+        "day": day, "groups": groups, "provider": provider, "clinic": ClinicSettings.get_solo(),
+    })
+
+
+def ticket_view(model_admin, request, pk: int):
+    """Small waiting-room ticket: clinic, doctor, queue number, time. No patient name on it."""
+    appt = Appointment.objects.select_related("provider", "service").filter(pk=pk).first()
+    if appt is None or not model_admin.has_view_permission(request, appt):
+        raise PermissionDenied
+    return TemplateResponse(request, "admin/scheduling/ticket.html", {
+        "appointment": appt, "clinic": ClinicSettings.get_solo(),
+    })

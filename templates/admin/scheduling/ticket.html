@@ -1,0 +1,24 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <title>{% translate "Ticket" %}</title>
+  <link rel="stylesheet" href="{% static 'css/print.css' %}">
+  <script src="{% static 'js/print.js' %}"></script>
+</head>
+<body class="ticket-page" data-autoprint="1">
+  <p class="no-print"><button type="button" id="print-now">{% translate "Print" %}</button>
+    <a href="{% url 'admin:scheduling_appointment_change' appointment.pk %}">{% translate "Back" %}</a></p>
+  <div class="ticket">
+    <p class="clinic">{{ clinic.clinic_name }}</p>
+    {% if appointment.queue_number %}
+    <p class="label">{% translate "Your number" %}</p>
+    <p class="number">{{ appointment.queue_number }}</p>
+    {% endif %}
+    <p>{{ appointment.provider.display_name }}</p>
+    <p dir="ltr">{{ appointment.start_at|date:"d/m/Y" }} · {{ appointment.start_at|time:"H:i" }}</p>
+    <p class="small">{% translate "Please wait until your number is called." %}</p>
+  </div>
+</body>
+</html>

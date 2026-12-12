@@ -123,23 +123,26 @@ def book_appointment(
     raise SlotTaken()
 
 
-def cancel_appointment(appointment: Appointment, *, actor=None, request=None) -> None:
+def cancel_appointment(appointment: Appointment, *, reason: str, actor=None, request=None) -> bool:
+    """Cancel with a reason from Appointment.CancellationReason. Returns False if not cancellable."""
     with transaction.atomic():
         appt = Appointment.objects.select_for_update().get(pk=appointment.pk)
         if not appt.can_transition_to(Appointment.Status.CANCELLED):
-            return
+            return False
         old = appt.status
         appt.status = Appointment.Status.CANCELLED
-        appt.save(update_fields=["status", "cancelled_at", "updated_at"])
+        appt.cancellation_reason = reason
+        appt.save(update_fields=["status", "cancellation_reason", "updated_at"])
         log_event(
             AuditEvent.Action.CANCEL,
             appt,
             request=request,
             actor=actor,
             actor_kind=AuditEvent.ActorKind.STAFF if actor else AuditEvent.ActorKind.PATIENT,
-            changes={"status": {"from": old, "to": appt.status}},
+            changes={"status": {"from": old, "to": appt.status}, "reason": reason},
         )
     appointment.refresh_from_db()
+    return True
 
 
 def reschedule_appointment(

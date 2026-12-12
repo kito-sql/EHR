@@ -241,7 +241,7 @@ def cancel(request, token: str):
     if appointment is None:
         return _invalid_link(request)
     if request.method == "POST" and appointment.can_transition_to(Appointment.Status.CANCELLED):
-        cancel_appointment(appointment, request=request)
+        cancel_appointment(appointment, reason=Appointment.CancellationReason.PATIENT_ONLINE, request=request)
         messages.success(request, _("Your appointment has been cancelled."))
         return redirect("booking:manage", token=token)
     return render(request, "booking/cancel_confirm.html", {"appointment": appointment, "token": token})

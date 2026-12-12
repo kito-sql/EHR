@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a> ›
+  <a href="{% url 'admin:scheduling_appointment_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a> ›
+  {% translate "Cancel appointments" %}
+</div>
+{% endblock %}
+{% block content %}
+<p>{% translate "These appointments will be cancelled. The time becomes free for other patients." %}</p>
+<ul>
+  {% for a in appointments %}<li>{{ a.start_at|date:"d/m/Y H:i" }} · {{ a.provider.display_name }} · {{ a.patient.full_name }}</li>{% endfor %}
+</ul>
+<form method="post">
+  {% csrf_token %}
+  {% for a in appointments %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ a.pk }}">{% endfor %}
+  <input type="hidden" name="action" value="cancel_with_reason">
+  <input type="hidden" name="apply" value="1">
+  <fieldset class="module aligned">
+    <div class="form-row">{{ form.reason.errors }}<div class="flex-container">{{ form.reason.label_tag }} {{ form.reason }}</div></div>
+  </fieldset>
+  <div class="submit-row">
+    <input type="submit" class="default" value="{% translate 'Cancel these appointments' %}">
+    <a href="{% url 'admin:scheduling_appointment_changelist' %}" class="button cancel-link">{% translate "Go back" %}</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+/* Printed pages (day list, waiting-room ticket). System fonts only. */
+body { font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", Tahoma, Arial, sans-serif; margin: 1.5rem; color: #000; }
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1.1rem; margin-top: 1.5rem; border-bottom: 2px solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #999; padding: .35rem .4rem; text-align: start; font-size: .95rem; }
+.tick { width: 2rem; }
+.count { font-weight: normal; }
+.doctor { break-inside: avoid-page; }
+.ticket-page { margin: 0; }
+.ticket { width: 72mm; padding: 4mm; text-align: center; border: 1px dashed #999; }
+.ticket p { margin: 1.5mm 0; }
+.ticket .clinic { font-weight: 700; }
+.ticket .label { font-size: .9rem; }
+.ticket .number { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+.ticket .small { font-size: .8rem; }
+@media print {
+  .no-print { display: none; }
+  .ticket { border: 0; }
+  @page { margin: 10mm; }
+}

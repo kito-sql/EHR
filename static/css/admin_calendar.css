@@ -20,3 +20,4 @@
 .st-completed { background: #eeeeee; border-color: #888; }
 .st-no_show { background: #fdecea; border-color: #b42318; }
 .cal-legend .appt { display: inline-block; margin-inline-end: .5rem; }
+.st-arrived { background: #fff4e0; border-color: #c77700; }

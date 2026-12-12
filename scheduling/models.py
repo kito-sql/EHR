@@ -8,7 +8,7 @@ from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import RangeBoundary, RangeOperators
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
@@ -130,10 +130,37 @@ class TimeOff(models.Model):
         return f"{who}: {timezone.localtime(self.start_at):%Y-%m-%d %H:%M} → {timezone.localtime(self.end_at):%Y-%m-%d %H:%M}"
 
 
+class ExtraHours(models.Model):
+    """One-off extra working hours on a specific date, e.g. "Dr X works Saturday the 20th, 9–12".
+
+    Adds bookable time on top of the weekly availability (time off still wins).
+    """
+
+    provider = models.ForeignKey(
+        Provider, verbose_name=_("doctor"), on_delete=models.CASCADE, related_name="extra_hours"
+    )
+    date = models.DateField(_("date"))
+    start_time = models.TimeField(_("from"))
+    end_time = models.TimeField(_("until"))
+    note = models.CharField(_("internal note"), max_length=120, blank=True)
+
+    class Meta:
+        ordering = ["-date", "start_time"]
+        verbose_name = _("extra hours")
+        verbose_name_plural = _("extra hours")
+        constraints = [
+            models.CheckConstraint(condition=models.Q(end_time__gt=models.F("start_time")), name="extra_end_after_start"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.provider} {self.date:%Y-%m-%d} {self.start_time:%H:%M}-{self.end_time:%H:%M}"
+
+
 class Appointment(models.Model):
     class Status(models.TextChoices):
         BOOKED = "booked", _("booked")
         CONFIRMED = "confirmed", _("confirmed")
+        ARRIVED = "arrived", _("arrived (waiting)")
         CANCELLED = "cancelled", _("cancelled")
         NO_SHOW = "no_show", _("no-show")
         COMPLETED = "completed", _("completed")
@@ -143,14 +170,24 @@ class Appointment(models.Model):
         RECEPTION = "reception", _("reception (phone)")
         WALK_IN = "walk_in", _("walk-in")
 
+    class CancellationReason(models.TextChoices):
+        # A short fixed list on purpose: never free text, so no medical detail can end up here.
+        PATIENT = "patient", _("patient request")
+        PATIENT_ONLINE = "patient_online", _("patient (via link)")
+        CLINIC = "clinic", _("clinic decision")
+        DOCTOR_ABSENT = "doctor_absent", _("doctor absent")
+        DUPLICATE = "duplicate", _("duplicate booking")
+        OTHER = "other", _("other")
+
     # Statuses that occupy the doctor's time. Only these take part in the overlap constraint.
-    ACTIVE_STATUSES = ["booked", "confirmed", "completed", "no_show"]
+    ACTIVE_STATUSES = ["booked", "confirmed", "arrived", "completed", "no_show"]
 
     # Allowed status changes. Cancelled is final: re-book instead, so reminders stay correct.
     TRANSITIONS: dict[str, set[str]] = {
-        "booked": {"confirmed", "cancelled", "no_show", "completed"},
-        "confirmed": {"booked", "cancelled", "no_show", "completed"},
-        "no_show": {"completed"},  # correction of a mistake
+        "booked": {"confirmed", "arrived", "cancelled", "no_show", "completed"},
+        "confirmed": {"booked", "arrived", "cancelled", "no_show", "completed"},
+        "arrived": {"completed", "confirmed"},  # confirmed = undo a wrong "arrived"
+        "no_show": {"arrived", "completed"},  # late patient, or correction of a mistake
         "completed": {"no_show"},  # correction of a mistake
         "cancelled": set(),
     }
@@ -172,6 +209,12 @@ class Appointment(models.Model):
         on_delete=models.SET_NULL, related_name="+",
     )
     cancelled_at = models.DateTimeField(_("cancelled at"), null=True, blank=True, editable=False)
+    cancellation_reason = models.CharField(
+        _("cancellation reason"), max_length=20, choices=CancellationReason.choices, blank=True
+    )
+    arrived_at = models.DateTimeField(_("arrived at"), null=True, blank=True, editable=False)
+    # Waiting-room number, per doctor and per day, given when the patient is marked as arrived.
+    queue_number = models.PositiveSmallIntegerField(_("queue number"), null=True, blank=True, editable=False)
     created_at = models.DateTimeField(_("created"), auto_now_add=True)
     updated_at = models.DateTimeField(_("updated"), auto_now=True)
 
@@ -191,7 +234,7 @@ class Appointment(models.Model):
                     (TsTzRange("start_at", "end_at", RangeBoundary()), RangeOperators.OVERLAPS),
                     ("provider", RangeOperators.EQUAL),
                 ],
-                condition=models.Q(status__in=["booked", "confirmed", "completed", "no_show"]),
+                condition=models.Q(status__in=["booked", "confirmed", "arrived", "completed", "no_show"]),
                 violation_error_message=_("This doctor already has an appointment at that time."),
             ),
         ]
@@ -258,7 +301,28 @@ class Appointment(models.Model):
             self.compute_end()
         if self.status == self.Status.CANCELLED and self.cancelled_at is None:
             self.cancelled_at = timezone.now()
+        if self.status == self.Status.ARRIVED:
+            if self.arrived_at is None:
+                self.arrived_at = timezone.now()
+            if self.queue_number is None:
+                self.queue_number = self._next_queue_number()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None:  # status helpers set these fields as a side effect
+            kwargs["update_fields"] = {*update_fields, "cancelled_at", "arrived_at", "queue_number"}
         super().save(*args, **kwargs)
+
+    def _next_queue_number(self) -> int:
+        from scheduling.db import lock_provider_calendar
+
+        with transaction.atomic():
+            lock_provider_calendar(self.provider_id)  # two receptionists can't hand out the same number
+            day = timezone.localtime(self.start_at).date()
+            current = (
+                Appointment.objects.filter(provider_id=self.provider_id, start_at__date=day)
+                .exclude(pk=self.pk)
+                .aggregate(m=models.Max("queue_number"))["m"]
+            )
+        return (current or 0) + 1
 
     def can_transition_to(self, new_status: str) -> bool:
         return new_status in self.TRANSITIONS.get(self.status, set())

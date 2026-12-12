@@ -165,6 +165,10 @@ to avoid extra packages.
 * **Anti-abuse on the booking form.** A honeypot field, a signed "form shown at" time (too-fast or forged
   submissions are rejected), a per-IP rate limit, and at most 3 upcoming online bookings per phone number
   (`MAX_UPCOMING_ONLINE_BOOKINGS_PER_PHONE`).
+* **Reception workflow.** Statuses booked → confirmed → arrived (gives a per-doctor daily queue number
+  and a printable ticket) → completed, or no-show / cancelled (cancellation reason from a fixed list).
+  "Book follow-up" on an appointment, a soft warning when a patient already has an appointment that day,
+  one-off extra hours per doctor, and a printable day list (no phone numbers on paper).
 * **Roles.** `Reception` (daily work), `Manager` (read-only + reports + audit log), Admin = superuser.
   Defined in `core/roles.py` and re-applied after every `migrate`.
 * **2FA.** Optional. Any staff member with an enrolled TOTP device must enter a code; groups listed in

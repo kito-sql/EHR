@@ -1,0 +1,30 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <title>{% translate "Day list" %} {{ day|date:"Y-m-d" }}</title>
+  <link rel="stylesheet" href="{% static 'css/print.css' %}">
+  <script src="{% static 'js/print.js' %}"></script>
+</head>
+<body>
+  <p class="no-print"><button type="button" id="print-now">{% translate "Print" %}</button>
+    <a href="{% url 'admin:scheduling_appointment_calendar' %}?date={{ day|date:'Y-m-d' }}">{% translate "Back to calendar" %}</a></p>
+  <h1>{{ clinic.clinic_name }} · {{ day|date:"l j F Y" }}</h1>
+  {% for provider, appts in groups.items %}
+  <section class="doctor">
+    <h2>{{ provider.display_name }} <span class="count">({{ appts|length }})</span></h2>
+    <table>
+      <thead><tr><th>{% translate "Time" %}</th><th>{% translate "Patient" %}</th><th>{% translate "Service" %}</th><th>{% translate "Status" %}</th><th>{% translate "No." %}</th><th class="tick">✓</th></tr></thead>
+      <tbody>
+      {% for a in appts %}
+        <tr><td dir="ltr">{{ a.start_at|time:"H:i" }}</td><td>{{ a.patient.full_name }}</td><td>{{ a.service.name }}</td><td>{{ a.get_status_display }}</td><td>{{ a.queue_number|default:"" }}</td><td class="tick"></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% empty %}
+  <p>{% translate "No appointments on this day." %}</p>
+  {% endfor %}
+</body>
+</html>

@@ -18,13 +18,13 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 
 from django.db.models import Q
 from django.utils import timezone
 
 from core.models import ClinicSettings
-from scheduling.models import Appointment, AvailabilityRule, Provider, Service, TimeOff
+from scheduling.models import Appointment, AvailabilityRule, ExtraHours, Provider, Service, TimeOff
 
 
 @dataclass(frozen=True, order=True)
@@ -83,6 +83,9 @@ def available_slots(
     rules_by_provider: dict[int, list[AvailabilityRule]] = defaultdict(list)
     for rule in AvailabilityRule.objects.filter(provider_id__in=provider_ids):
         rules_by_provider[rule.provider_id].append(rule)
+    extras_by_provider: dict[int, list[ExtraHours]] = defaultdict(list)
+    for extra in ExtraHours.objects.filter(provider_id__in=provider_ids, date__gte=date_from, date__lte=date_to):
+        extras_by_provider[extra.provider_id].append(extra)
 
     busy: dict[int | None, list[tuple[datetime, datetime]]] = defaultdict(list)
     appointments = Appointment.objects.filter(
@@ -104,28 +107,37 @@ def available_slots(
     clinic_closed = busy.get(None, [])
 
     # --- compute ---
-    slots: list[Slot] = []
+    slots: set[Slot] = set()  # a set: overlapping windows must not produce duplicate slots
     day = date_from
     while day <= date_to:
         for provider in providers:
             provider_busy = busy.get(provider.pk, []) + clinic_closed
-            for rule in rules_by_provider.get(provider.pk, []):
-                if rule.weekday != day.weekday():
-                    continue
-                if (rule.valid_from and day < rule.valid_from) or (rule.valid_until and day > rule.valid_until):
-                    continue
-                window_start = datetime.combine(day, rule.start_time, tzinfo=tz).astimezone(UTC)
-                window_end = datetime.combine(day, rule.end_time, tzinfo=tz).astimezone(UTC)
+            windows = working_windows(day, rules_by_provider.get(provider.pk, []), extras_by_provider.get(provider.pk, []))
+            for win_start, win_end in windows:
+                window_start = datetime.combine(day, win_start, tzinfo=tz).astimezone(UTC)
+                window_end = datetime.combine(day, win_end, tzinfo=tz).astimezone(UTC)
                 start = window_start
                 while start + duration <= window_end:
                     end = start + duration
                     if start >= earliest and not _overlaps(start, end, provider_busy):
-                        slots.append(Slot(start=start, end=end, provider_id=provider.pk))
+                        slots.add(Slot(start=start, end=end, provider_id=provider.pk))
                     start += step
         day += timedelta(days=1)
 
-    slots.sort()
-    return slots
+    return sorted(slots)
+
+
+def working_windows(day: date, rules: Iterable[AvailabilityRule], extras: Iterable[ExtraHours]) -> list[tuple[time, time]]:
+    """(start, end) local times a doctor works on `day`: weekly rules valid that day + one-off extra hours."""
+    windows = [
+        (r.start_time, r.end_time)
+        for r in rules
+        if r.weekday == day.weekday()
+        and not (r.valid_from and day < r.valid_from)
+        and not (r.valid_until and day > r.valid_until)
+    ]
+    windows += [(e.start_time, e.end_time) for e in extras if e.date == day]
+    return sorted(windows)
 
 
 def merge_any_provider(slots: list[Slot], provider_order: list[int]) -> list[Slot]:
