@@ -1,0 +1,35 @@
+{% extends "booking/base.html" %}{% load i18n %}
+{% block content %}
+{% include "booking/_steps.html" %}
+<p class="back"><a href="{{ slots_url }}">{% translate "Back" %}</a></p>
+<h1>{% translate "Your details" %}</h1>
+<div class="summary">
+  <p><strong>{{ start|date:"l j F" }}</strong> · <span dir="ltr">{{ start|time:"H:i" }}</span></p>
+  <p class="muted">{{ service.name }}{% if provider %} · {{ provider.display_name }}{% endif %}</p>
+</div>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.rendered }}
+  {% if form.non_field_errors %}<p class="msg msg-error">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+  <div class="field">
+    <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+    {{ form.full_name }}
+    {% for e in form.full_name.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="field">
+    <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+    <div class="phone"><span dir="ltr">+216</span>{{ form.phone }}</div>
+    <p class="help">{{ form.phone.help_text }}</p>
+    {% for e in form.phone.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="field check">
+    {{ form.consent }}
+    <label for="{{ form.consent.id_for_label }}">{{ form.consent.label }}</label>
+    {% for e in form.consent.errors %}<p class="err">{{ e }}</p>{% endfor %}
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="{{ form.website.id_for_label }}">{{ form.website.label }}</label>{{ form.website }}
+  </div>
+  <button type="submit" class="btn">{% translate "Confirm my appointment" %}</button>
+</form>
+{% endblock %}

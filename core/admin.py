@@ -14,7 +14,7 @@ class StaffUserAdmin(UserAdmin):
 class ClinicSettingsAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {"fields": ("clinic_name", "clinic_phone", "default_language")}),
-        ("Booking", {"fields": ("slot_step_minutes", "booking_horizon_days", "minimum_notice_minutes")}),
+        ("Booking", {"fields": ("slot_step_minutes", "booking_horizon_days", "minimum_notice_minutes", "require_sms_consent_checkbox")}),
         ("SMS reminders", {"fields": ("send_window_start", "send_window_end", "sms_include_doctor_name")}),
         ("Data retention", {"fields": ("retention_months",)}),
     )

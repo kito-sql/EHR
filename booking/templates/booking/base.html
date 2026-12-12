@@ -1,0 +1,32 @@
+{% load i18n static booking_tags %}<!DOCTYPE html>
+{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% translate "Book an appointment" %}{% endblock %} · {{ clinic_name }}</title>
+  <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{% url 'booking:start' %}">{{ clinic_name }}</a>
+    <nav class="langs" aria-label="{% translate 'Language' %}">
+      {% get_available_languages as LANGS %}
+      {% for code, name in LANGS %}
+        {% if code != LANG %}<a href="{% url_in_language code %}" lang="{{ code }}" hreflang="{{ code }}">{% get_language_info for code as info %}{{ info.name_local }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% if messages %}
+      {% for message in messages %}<p class="msg msg-{{ message.tags }}" role="alert">{{ message }}</p>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    {% if clinic_phone %}<p>{% translate "Questions? Call the clinic:" %} <a href="tel:{{ clinic_phone }}" dir="ltr">{{ clinic_phone }}</a></p>{% endif %}
+    <p class="small">{% translate "We only keep your name, mobile number and appointment details, to manage your appointment and send you reminders." %}</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,678 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 02:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Audit log"
+msgstr "سجل التدقيق"
+
+msgid "created"
+msgstr "أُنشئ"
+
+msgid "viewed"
+msgstr "اطُّلع عليه"
+
+msgid "changed"
+msgstr "عُدّل"
+
+msgid "status changed"
+msgstr "تغيّرت الحالة"
+
+msgid "cancelled"
+msgstr "ملغى"
+
+msgid "rescheduled"
+msgstr "أُعيدت جدولته"
+
+msgid "deleted"
+msgstr "حُذف"
+
+msgid "merged"
+msgstr "دُمج"
+
+msgid "exported"
+msgstr "صُدّر"
+
+msgid "purged"
+msgstr "أُزيل"
+
+msgid "logged in"
+msgstr "تسجيل الدخول"
+
+msgid "failed login"
+msgstr "فشل تسجيل الدخول"
+
+msgid "staff"
+msgstr "الموظفون"
+
+msgid "patient (via link)"
+msgstr "المريض (عبر الرابط)"
+
+msgid "system"
+msgstr "النظام"
+
+msgid "when"
+msgstr "متى"
+
+msgid "user"
+msgstr "المستخدم"
+
+msgid "actor"
+msgstr "المنفّذ"
+
+msgid "actor type"
+msgstr "نوع المنفّذ"
+
+msgid "action"
+msgstr "الإجراء"
+
+msgid "object type"
+msgstr "نوع العنصر"
+
+msgid "object id"
+msgstr "المعرّف"
+
+msgid "object"
+msgstr "العنصر"
+
+msgid "details"
+msgstr "التفاصيل"
+
+msgid "IP (hashed)"
+msgstr "IP (مُشفّر)"
+
+msgid "audit event"
+msgstr "حدث تدقيق"
+
+msgid "audit log"
+msgstr "سجل التدقيق"
+
+msgid "Online booking"
+msgstr "الحجز عبر الإنترنت"
+
+msgid "Full name"
+msgstr "الاسم واللقب"
+
+msgid "Mobile number"
+msgstr "رقم الجوال"
+
+msgid "Tunisian mobile, 8 digits, e.g. 22 123 456"
+msgstr "رقم جوال تونسي من 8 أرقام، مثال: 22 123 456"
+
+msgid ""
+"I agree to receive SMS messages about this appointment (confirmation and "
+"reminders)."
+msgstr "أوافق على تلقي رسائل نصية بخصوص هذا الموعد (تأكيد وتذكير)."
+
+msgid "Leave this field empty"
+msgstr "اترك هذا الحقل فارغًا"
+
+msgid "Please enter your name."
+msgstr "يرجى إدخال اسمك."
+
+msgid "Day"
+msgstr "اليوم"
+
+#, python-format
+msgid "Times on %(day)s"
+msgstr "المواعيد المتاحة يوم %(day)s"
+
+msgid "No free times in the coming weeks. Please call the clinic."
+msgstr "لا توجد مواعيد متاحة في الأسابيع القادمة. يرجى الاتصال بالمصحة."
+
+msgid "Progress"
+msgstr "التقدّم"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "Doctor"
+msgstr "الطبيب"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Your details"
+msgstr "بياناتك"
+
+msgid "Book an appointment"
+msgstr "حجز موعد"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Questions? Call the clinic:"
+msgstr "هل لديك سؤال؟ اتصل بالمصحة:"
+
+msgid ""
+"We only keep your name, mobile number and appointment details, to manage "
+"your appointment and send you reminders."
+msgstr "نحتفظ فقط باسمك ورقم جوالك وتفاصيل الموعد، لإدارة موعدك وإرسال التذكيرات إليك."
+
+msgid "Cancel the appointment"
+msgstr "إلغاء الموعد"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Cancel the appointment?"
+msgstr "هل تريد إلغاء الموعد؟"
+
+msgid "Yes, cancel it"
+msgstr "نعم، ألغِ الموعد"
+
+msgid "No, keep my appointment"
+msgstr "لا، احتفظ بموعدي"
+
+msgid "Choose a doctor"
+msgstr "اختر الطبيب"
+
+msgid "First available doctor"
+msgstr "أول طبيب متاح"
+
+msgid "Shows the most free times"
+msgstr "يعرض أكبر عدد من المواعيد المتاحة"
+
+msgid "What is your appointment for?"
+msgstr "ما سبب الموعد؟"
+
+#, python-format
+msgid "%(minutes)s minute"
+msgid_plural "%(minutes)s minutes"
+msgstr[0] "%(minutes)s دقيقة"
+msgstr[1] "دقيقة واحدة"
+msgstr[2] "دقيقتان"
+msgstr[3] "%(minutes)s دقائق"
+msgstr[4] "%(minutes)s دقيقة"
+msgstr[5] "%(minutes)s دقيقة"
+
+msgid "Online booking is not available at the moment. Please call the clinic."
+msgstr "الحجز عبر الإنترنت غير متاح حاليًا. يرجى الاتصال بالمصحة."
+
+msgid "Choose a time"
+msgstr "اختر الوقت"
+
+msgid "Confirm my appointment"
+msgstr "تأكيد موعدي"
+
+msgid "Link not valid"
+msgstr "رابط غير صالح"
+
+msgid "This link is no longer valid"
+msgstr "هذا الرابط لم يعد صالحًا"
+
+msgid ""
+"The appointment may already have taken place, or the link is incomplete. "
+"Please call the clinic if you need help."
+msgstr "ربما مضى موعد الزيارة، أو أن الرابط غير مكتمل. يرجى الاتصال بالمصحة إذا احتجت إلى مساعدة."
+
+msgid "Your appointment"
+msgstr "موعدك"
+
+msgid "Your appointment is booked. You will receive SMS reminders before it."
+msgstr "تم حجز موعدك. ستصلك رسائل تذكير نصية قبل الموعد."
+
+msgid "Your appointment has been moved."
+msgstr "تم تغيير موعدك."
+
+msgid "Keep this page: you can use it to cancel or move your appointment."
+msgstr "احتفظ بهذه الصفحة: يمكنك استخدامها لإلغاء موعدك أو تغييره."
+
+msgid "Change the time"
+msgstr "تغيير الموعد"
+
+msgid "Book a new appointment"
+msgstr "حجز موعد جديد"
+
+msgid "Current time:"
+msgstr "الموعد الحالي:"
+
+msgid "New time:"
+msgstr "الموعد الجديد:"
+
+msgid "Confirm the new time"
+msgstr "تأكيد الموعد الجديد"
+
+msgid "Morning"
+msgstr "صباحًا"
+
+msgid "Afternoon"
+msgstr "بعد الظهر"
+
+msgid "Evening"
+msgstr "مساءً"
+
+msgid "Sorry, this time is no longer available. Please choose another one."
+msgstr "عذرًا، هذا الوقت لم يعد متاحًا. يرجى اختيار وقت آخر."
+
+msgid "Too many attempts. Please try again later or call the clinic."
+msgstr "محاولات كثيرة جدًا. يرجى المحاولة لاحقًا أو الاتصال بالمصحة."
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ. يرجى المحاولة مرة أخرى."
+
+msgid "Sorry, someone just booked this time. Please choose another one."
+msgstr "عذرًا، حجز شخص آخر هذا الوقت للتو. يرجى اختيار وقت آخر."
+
+msgid ""
+"This phone number already has several upcoming appointments. Please call the "
+"clinic."
+msgstr "لهذا الرقم عدة مواعيد قادمة بالفعل. يرجى الاتصال بالمصحة."
+
+msgid "Your appointment has been cancelled."
+msgstr "تم إلغاء موعدك."
+
+msgid "French"
+msgstr "الفرنسية"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "Clinic dashboard"
+msgstr "لوحة تحكم المصحة"
+
+msgid "Reception"
+msgstr "الاستقبال"
+
+msgid "staff user"
+msgstr "موظف"
+
+msgid "staff users"
+msgstr "الموظفون"
+
+msgid "clinic name"
+msgstr "اسم المصحة"
+
+msgid "clinic phone (shown to patients)"
+msgstr "هاتف المصحة (يظهر للمرضى)"
+
+msgid "Shown on the booking page and in cancellation messages. Optional."
+msgstr "يظهر في صفحة الحجز وفي رسائل الإلغاء. اختياري."
+
+msgid "default language"
+msgstr "اللغة الافتراضية"
+
+msgid "slot step (minutes)"
+msgstr "الفاصل بين المواعيد (دقائق)"
+
+msgid "Spacing between proposed start times."
+msgstr "المدة بين أوقات البدء المقترحة."
+
+msgid "booking horizon (days)"
+msgstr "مدى الحجز (أيام)"
+
+msgid "How far ahead patients may book online."
+msgstr "إلى أي مدى مسبقًا يمكن للمرضى الحجز عبر الإنترنت."
+
+msgid "minimum notice (minutes)"
+msgstr "الحد الأدنى للمهلة (دقائق)"
+
+msgid "Patients cannot book online closer than this to the start time."
+msgstr "لا يمكن للمرضى الحجز عبر الإنترنت في وقت أقرب من هذه المهلة قبل الموعد."
+
+msgid "require SMS consent checkbox"
+msgstr "اشتراط خانة الموافقة على الرسائل النصية"
+
+msgid ""
+"Patients must tick 'I agree to receive SMS about this appointment'. Ask the "
+"clinic's lawyer whether a notice alone is enough."
+msgstr "يجب على المرضى تحديد خانة «أوافق على تلقي رسائل نصية بخصوص هذا الموعد». استشر محامي المصحة لمعرفة ما إذا كان الإشعار وحده كافيًا."
+
+msgid "send SMS from"
+msgstr "إرسال الرسائل من الساعة"
+
+msgid "send SMS until"
+msgstr "إرسال الرسائل حتى الساعة"
+
+msgid "include doctor name in SMS"
+msgstr "تضمين اسم الطبيب في الرسائل"
+
+msgid "Off by default for privacy. A doctor's name can reveal a specialty."
+msgstr "معطّل افتراضيًا حفاظًا على الخصوصية: قد يكشف اسم الطبيب عن التخصص."
+
+msgid "keep appointment data for (months)"
+msgstr "مدة الاحتفاظ ببيانات المواعيد (أشهر)"
+
+msgid ""
+"Older appointments are deleted by the purge job. Confirm this period with "
+"the clinic's lawyer."
+msgstr "تُحذف المواعيد الأقدم تلقائيًا. يجب تأكيد هذه المدة مع محامي المصحة."
+
+msgid "clinic settings"
+msgstr "إعدادات المصحة"
+
+msgid "Clinic settings"
+msgstr "إعدادات المصحة"
+
+msgid "Authenticator code (only if 2FA is enabled for you)"
+msgstr "رمز المصادقة (فقط إذا كانت المصادقة الثنائية مفعّلة لحسابك)"
+
+msgid "Enter a valid Tunisian mobile number (8 digits, e.g. 22 123 456)."
+msgstr "أدخل رقم جوال تونسيًا صحيحًا (8 أرقام، مثال: 22 123 456)."
+
+msgid "Merge selected patients into the oldest one"
+msgstr "دمج المرضى المحددين في أقدم سجل"
+
+msgid "Select at least two patients to merge."
+msgstr "حدد مريضين على الأقل للدمج."
+
+#, python-format
+msgid "Merged %(n)d patient(s) into %(name)s."
+msgstr "تم دمج %(n)d مريض في %(name)s."
+
+msgid "Patients"
+msgstr "المرضى"
+
+msgid "full name"
+msgstr "الاسم واللقب"
+
+msgid "mobile phone"
+msgstr "الهاتف الجوال"
+
+msgid "SMS language"
+msgstr "لغة الرسائل"
+
+msgid "patient"
+msgstr "مريض"
+
+msgid "patients"
+msgstr "المرضى"
+
+msgid "day"
+msgstr "اليوم"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Tomorrow"
+msgstr "غدًا"
+
+msgid "Upcoming"
+msgstr "القادمة"
+
+msgid "Past"
+msgstr "السابقة"
+
+#, python-format
+msgid "%(n)d appointment(s) updated."
+msgstr "تم تحديث %(n)d موعد."
+
+#, python-format
+msgid "%(n)d skipped (status change not allowed)."
+msgstr "تم تخطي %(n)d (تغيير الحالة غير مسموح)."
+
+msgid "Mark as confirmed"
+msgstr "تعيين كمؤكد"
+
+msgid "Mark as completed (patient came)"
+msgstr "تعيين كمكتمل (حضر المريض)"
+
+msgid "Mark as no-show"
+msgstr "تعيين كغائب"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "phone"
+msgstr "الهاتف"
+
+msgid "Calendar"
+msgstr "التقويم"
+
+msgid "Patient name"
+msgstr "اسم المريض"
+
+msgid "8 digits, e.g. 22 123 456"
+msgstr "8 أرقام، مثال: 22 123 456"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "This doctor does not offer this service."
+msgstr "هذا الطبيب لا يقدّم هذه الخدمة."
+
+msgid "This doctor already has an appointment at that time."
+msgstr "لدى هذا الطبيب موعد آخر في هذا الوقت."
+
+#, python-format
+msgid "Appointment booked: %(when)s with %(doctor)s."
+msgstr "تم حجز الموعد: %(when)s مع %(doctor)s."
+
+msgid "Quick booking"
+msgstr "حجز سريع"
+
+msgid "Appointments"
+msgstr "المواعيد"
+
+msgid "name (French)"
+msgstr "الاسم (بالفرنسية)"
+
+msgid "name (Arabic)"
+msgstr "الاسم (بالعربية)"
+
+msgid "name (English)"
+msgstr "الاسم (بالإنجليزية)"
+
+msgid "duration (minutes)"
+msgstr "المدة (دقائق)"
+
+msgid "bookable online"
+msgstr "قابل للحجز عبر الإنترنت"
+
+msgid "active"
+msgstr "نشط"
+
+msgid "display order"
+msgstr "ترتيب العرض"
+
+msgid "service"
+msgstr "خدمة"
+
+msgid "services"
+msgstr "الخدمات"
+
+msgid "display name"
+msgstr "الاسم المعروض"
+
+msgid "e.g. \"Dr. Ben Ali\""
+msgstr "مثال: «د. بن علي»"
+
+msgid "services offered"
+msgstr "الخدمات المقدّمة"
+
+msgid "may appear in SMS"
+msgstr "يمكن أن يظهر في الرسائل"
+
+msgid ""
+"Only used if 'include doctor name in SMS' is also on in clinic settings."
+msgstr "يُستخدم فقط إذا كان خيار «تضمين اسم الطبيب في الرسائل» مفعّلًا أيضًا في إعدادات المصحة."
+
+msgid "doctor"
+msgstr "طبيب"
+
+msgid "doctors"
+msgstr "الأطباء"
+
+msgid "Monday"
+msgstr "الإثنين"
+
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgid "Thursday"
+msgstr "الخميس"
+
+msgid "Friday"
+msgstr "الجمعة"
+
+msgid "Saturday"
+msgstr "السبت"
+
+msgid "Sunday"
+msgstr "الأحد"
+
+msgid "from"
+msgstr "من"
+
+msgid "until"
+msgstr "إلى"
+
+msgid "valid from"
+msgstr "صالح من"
+
+msgid "valid until"
+msgstr "صالح حتى"
+
+msgid "Empty = no end date."
+msgstr "فارغ = بدون تاريخ انتهاء."
+
+msgid "weekly availability"
+msgstr "التوفر الأسبوعي"
+
+msgid "Leave empty to close the whole clinic (e.g. public holiday)."
+msgstr "اتركه فارغًا لإغلاق المصحة بالكامل (مثل عطلة رسمية)."
+
+msgid "internal note"
+msgstr "ملاحظة داخلية"
+
+msgid "time off / closure"
+msgstr "غياب / إغلاق"
+
+msgid "time off / closures"
+msgstr "الغيابات / الإغلاقات"
+
+msgid "Whole clinic"
+msgstr "المصحة بالكامل"
+
+msgid "booked"
+msgstr "محجوز"
+
+msgid "confirmed"
+msgstr "مؤكد"
+
+msgid "no-show"
+msgstr "غائب"
+
+msgid "completed"
+msgstr "مكتمل"
+
+msgid "online booking"
+msgstr "حجز عبر الإنترنت"
+
+msgid "reception (phone)"
+msgstr "الاستقبال (هاتف)"
+
+msgid "walk-in"
+msgstr "حضور مباشر"
+
+msgid "start"
+msgstr "البداية"
+
+msgid "end"
+msgstr "النهاية"
+
+msgid "Computed from the service duration."
+msgstr "تُحسب من مدة الخدمة."
+
+msgid "status"
+msgstr "الحالة"
+
+msgid "source"
+msgstr "المصدر"
+
+msgid "created by"
+msgstr "أنشأه"
+
+msgid "cancelled at"
+msgstr "أُلغي في"
+
+msgid "updated"
+msgstr "آخر تحديث"
+
+msgid "appointment"
+msgstr "موعد"
+
+msgid "appointments"
+msgstr "المواعيد"
+
+#, python-format
+msgid "Cannot change status from %(old)s to %(new)s."
+msgstr "لا يمكن تغيير الحالة من %(old)s إلى %(new)s."
+
+msgid "patient link"
+msgstr "رابط المريض"
+
+msgid "patient links"
+msgstr "روابط المرضى"
+
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this "
+"page. If two-factor authentication is required for your account, ask the "
+"administrator to enrol a device, then log in again with a code."
+msgstr "أنت مسجّل الدخول باسم %(username)s، لكن ليس لديك صلاحية الوصول إلى هذه الصفحة. إذا كانت المصادقة الثنائية مطلوبة لحسابك، فاطلب من المسؤول تسجيل جهاز، ثم سجّل الدخول مجددًا باستخدام رمز."
+
+msgid "Log in"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Week of"
+msgstr "أسبوع"
+
+msgid "Day (all doctors)"
+msgstr "يوم (كل الأطباء)"
+
+msgid "Week (one doctor)"
+msgstr "أسبوع (طبيب واحد)"
+
+msgid "Show"
+msgstr "عرض"
+
+msgid "+ Walk-in"
+msgstr "+ حضور مباشر"
+
+msgid "Book this time"
+msgstr "احجز هذا الوقت"
+
+msgid "No active doctors. Add one under Doctors."
+msgstr "لا يوجد أطباء نشطون. أضف طبيبًا من قسم الأطباء."
+
+msgid ""
+"For phone calls and walk-ins. An existing patient with the same name and "
+"number is reused. Staff may book outside the normal hours; overlapping "
+"appointments are always refused."
+msgstr "للمكالمات الهاتفية والحضور المباشر. يُعاد استخدام سجل المريض إذا تطابق الاسم والرقم. يمكن للموظفين الحجز خارج الأوقات المعتادة، لكن المواعيد المتداخلة تُرفض دائمًا."
+
+msgid "Book"
+msgstr "حجز"

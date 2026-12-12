@@ -1,0 +1,7 @@
+{% extends "booking/base.html" %}{% load i18n %}
+{% block title %}{% translate "Link not valid" %}{% endblock %}
+{% block content %}
+<h1>{% translate "This link is no longer valid" %}</h1>
+<p>{% translate "The appointment may already have taken place, or the link is incomplete. Please call the clinic if you need help." %}</p>
+<p><a class="btn" href="{% url 'booking:start' %}">{% translate "Book an appointment" %}</a></p>
+{% endblock %}

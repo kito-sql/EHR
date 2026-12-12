@@ -1,0 +1,22 @@
+/* Reception calendar inside the Django admin. */
+.cal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.cal-title { font-size: 1.1rem; margin: 0 .5rem; }
+.cal-form { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-inline-start: auto; }
+.cal-wrap { overflow-x: auto; }
+.cal { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; }
+.cal th, .cal td { border: 1px solid var(--hairline-color, #ddd); padding: 0; height: 1.9rem; vertical-align: top; }
+.cal thead th { padding: .4rem; text-align: center; background: var(--darkened-bg, #f8f8f8); }
+.cal .cal-time { width: 4rem; text-align: center; font-weight: normal; font-variant-numeric: tabular-nums; color: var(--body-quiet-color, #666); padding: .2rem; }
+.cal-closed { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(127,127,127,.12) 6px 8px); }
+.cal-open .add { display: block; height: 100%; text-align: center; color: transparent; text-decoration: none; }
+.cal-open:hover .add, .cal-open .add:focus { color: var(--link-fg, #447e9b); background: rgba(68,126,155,.08); }
+.cal-block { padding: 2px !important; }
+.appt { display: block; border-radius: 4px; padding: .2rem .35rem; margin-bottom: 2px; text-decoration: none; font-size: .8rem; line-height: 1.25; border-inline-start: 4px solid; color: #1b1f24 !important; }
+.appt .t { font-variant-numeric: tabular-nums; font-weight: 600; display: block; }
+.appt .n { display: block; font-weight: 600; }
+.appt .s { display: block; opacity: .8; }
+.st-booked { background: #e8f1fb; border-color: #2f6fb3; }
+.st-confirmed { background: #e7f6ee; border-color: #0b6b5d; }
+.st-completed { background: #eeeeee; border-color: #888; }
+.st-no_show { background: #fdecea; border-color: #b42318; }
+.cal-legend .appt { display: inline-block; margin-inline-end: .5rem; }

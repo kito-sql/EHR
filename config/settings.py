@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "audit",
     "patients",
     "scheduling",
+    "booking",
 ]
 
 MIDDLEWARE = [
@@ -83,6 +84,7 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "core.context_processors.clinic",
             ],
         },
     },
@@ -140,6 +142,14 @@ TIME_ZONE = "Africa/Tunis"
 # Tunisian mobile number prefixes (first digit of the 8-digit national number).
 # Adjust here if operators open new ranges.
 TN_MOBILE_PREFIXES = env("TN_MOBILE_PREFIXES", "2459")
+
+# --- Public booking anti-abuse ----------------------------------------------------------------
+
+MAX_UPCOMING_ONLINE_BOOKINGS_PER_PHONE = int(env("MAX_UPCOMING_ONLINE_BOOKINGS_PER_PHONE", "3"))
+RATELIMIT_BOOKING_PER_IP_PER_HOUR = int(env("RATELIMIT_BOOKING_PER_IP_PER_HOUR", "10"))
+RATELIMIT_LINK_PER_IP_PER_10MIN = int(env("RATELIMIT_LINK_PER_IP_PER_10MIN", "60"))
+# Booking form submitted faster than this after display = a bot.
+BOOKING_FORM_MIN_SECONDS = int(env("BOOKING_FORM_MIN_SECONDS", "3"))
 
 # --- Static files (served by the reverse proxy in production) -------------------------------
 

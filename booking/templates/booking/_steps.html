@@ -1,0 +1,6 @@
+{% load i18n %}<ol class="steps" aria-label="{% translate 'Progress' %}">
+  <li class="{% if step == 1 %}now{% elif step > 1 %}done{% endif %}">{% translate "Service" %}</li>
+  <li class="{% if step == 2 %}now{% elif step > 2 %}done{% endif %}">{% translate "Doctor" %}</li>
+  <li class="{% if step == 3 %}now{% elif step > 3 %}done{% endif %}">{% translate "Time" %}</li>
+  <li class="{% if step == 4 %}now{% endif %}">{% translate "Your details" %}</li>
+</ol>

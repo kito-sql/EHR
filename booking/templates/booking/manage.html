@@ -1,0 +1,22 @@
+{% extends "booking/base.html" %}{% load i18n %}
+{% block title %}{% translate "Your appointment" %}{% endblock %}
+{% block content %}
+{% if is_new %}<p class="msg msg-success" role="status">{% translate "Your appointment is booked. You will receive SMS reminders before it." %}</p>{% endif %}
+{% if moved %}<p class="msg msg-success" role="status">{% translate "Your appointment has been moved." %}</p>{% endif %}
+<h1>{% translate "Your appointment" %}</h1>
+<div class="summary{% if appointment.status == 'cancelled' %} cancelled{% endif %}">
+  <p><strong>{{ appointment.start_at|date:"l j F Y" }}</strong> · <span dir="ltr">{{ appointment.start_at|time:"H:i" }}</span></p>
+  <p>{{ appointment.service.name }} · {{ appointment.provider.display_name }}</p>
+  <p class="muted">{{ appointment.patient.full_name }}</p>
+  <p class="status">{{ appointment.get_status_display|capfirst }}</p>
+</div>
+{% if can_change %}
+<p class="small">{% translate "Keep this page: you can use it to cancel or move your appointment." %}</p>
+<div class="actions">
+  <a class="btn btn-secondary" href="{% url 'booking:reschedule' token %}">{% translate "Change the time" %}</a>
+  <a class="btn btn-danger" href="{% url 'booking:cancel' token %}">{% translate "Cancel the appointment" %}</a>
+</div>
+{% elif appointment.status == 'cancelled' %}
+<p><a class="btn" href="{% url 'booking:start' %}">{% translate "Book a new appointment" %}</a></p>
+{% endif %}
+{% endblock %}

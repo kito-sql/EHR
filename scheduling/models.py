@@ -262,3 +262,24 @@ class Appointment(models.Model):
 
     def can_transition_to(self, new_status: str) -> bool:
         return new_status in self.TRANSITIONS.get(self.status, set())
+
+
+class AccessToken(models.Model):
+    """Lets a patient open, cancel or reschedule ONE appointment without an account.
+
+    The link carries a short random token (64 bits, ~11 characters: SMS length costs money).
+    Only its SHA-256 hash is stored, so a database leak does not leak working links.
+    A token works until the appointment starts (validity follows reschedules) unless revoked.
+    """
+
+    appointment = models.ForeignKey(Appointment, on_delete=models.CASCADE, related_name="access_tokens")
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("patient link")
+        verbose_name_plural = _("patient links")
+
+    def __str__(self) -> str:
+        return f"link for appointment #{self.appointment_id}"

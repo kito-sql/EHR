@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.contrib import admin, messages
 from django.db import IntegrityError, transaction
+from django.urls import path
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -125,6 +126,19 @@ class AppointmentAdmin(PhoneSearchMixin, AuditedAdminMixin, admin.ModelAdmin):
         elif "start_at" in form.changed_data or "provider" in form.changed_data or "service" in form.changed_data:
             obj.version += 1  # invalidates reminders scheduled for the old time (milestone c)
         super().save_model(request, obj, form, change)
+
+    change_list_template = "admin/scheduling/appointment/change_list.html"
+
+    def get_urls(self):
+        from scheduling.admin_views import calendar_view, quick_booking_view
+
+        custom = [
+            path("calendar/", self.admin_site.admin_view(lambda r: calendar_view(self, r)),
+                 name="scheduling_appointment_calendar"),
+            path("quick/", self.admin_site.admin_view(lambda r: quick_booking_view(self, r)),
+                 name="scheduling_appointment_quick"),
+        ]
+        return custom + super().get_urls()
 
     def has_delete_permission(self, request, obj=None):
         # Appointments are cancelled, not deleted. Only the admin (superuser) may delete,

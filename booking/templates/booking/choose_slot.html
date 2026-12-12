@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}{% load i18n %}
+{% block content %}
+{% include "booking/_steps.html" %}
+<p class="back"><a href="{% url 'booking:provider' service.pk %}">{% translate "Back" %}</a></p>
+<h1>{% translate "Choose a time" %}</h1>
+<p class="muted">{{ service.name }} · {% if provider %}{{ provider.display_name }}{% else %}{% translate "First available doctor" %}{% endif %}</p>
+{% include "booking/_day_picker.html" with mode="book" %}
+{% endblock %}

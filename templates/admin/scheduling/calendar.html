@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin_calendar.css' %}">{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a> ›
+  <a href="{% url 'admin:scheduling_appointment_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a> ›
+  {% translate "Calendar" %}
+</div>
+{% endblock %}
+{% block content %}
+<div class="cal-bar">
+  <a class="button" href="?view={{ mode }}&amp;date={{ prev_day|date:'Y-m-d' }}{% if provider %}&amp;provider={{ provider.pk }}{% endif %}">‹</a>
+  <a class="button" href="?view={{ mode }}&amp;date={{ today|date:'Y-m-d' }}{% if provider %}&amp;provider={{ provider.pk }}{% endif %}">{% translate "Today" %}</a>
+  <a class="button" href="?view={{ mode }}&amp;date={{ next_day|date:'Y-m-d' }}{% if provider %}&amp;provider={{ provider.pk }}{% endif %}">›</a>
+  <strong class="cal-title">{% if mode == "day" %}{{ day|date:"l j F Y" }}{% else %}{% translate "Week of" %} {{ columns.0.day|date:"j F Y" }}{% endif %}</strong>
+  <form method="get" class="cal-form">
+    <input type="date" name="date" value="{{ day|date:'Y-m-d' }}">
+    <select name="view">
+      <option value="day"{% if mode == "day" %} selected{% endif %}>{% translate "Day (all doctors)" %}</option>
+      <option value="week"{% if mode == "week" %} selected{% endif %}>{% translate "Week (one doctor)" %}</option>
+    </select>
+    <select name="provider">
+      {% for p in providers %}<option value="{{ p.pk }}"{% if p == provider %} selected{% endif %}>{{ p.display_name }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="button">{% translate "Show" %}</button>
+  </form>
+  {% if can_add %}<a class="button default" href="{{ quick_url }}?date={{ day|date:'Y-m-d' }}&amp;source=walk_in">{% translate "+ Walk-in" %}</a>{% endif %}
+</div>
+
+{% if columns %}
+<div class="cal-wrap">
+<table class="cal">
+  <thead><tr>
+    <th class="cal-time"></th>
+    {% for col in columns %}
+    <th>{% if mode == "day" %}{{ col.label }}{% else %}<a href="?view=day&amp;date={{ col.day|date:'Y-m-d' }}">{{ col.day|date:"D j M" }}</a>{% endif %}</th>
+    {% endfor %}
+  </tr></thead>
+  <tbody>
+  {% for row, cells in grid %}
+    <tr>
+      <th class="cal-time">{{ row|time:"H:i" }}</th>
+      {% for cell in cells %}
+        {% if cell.kind == "block" %}
+          <td class="cal-block" rowspan="{{ cell.block.rowspan }}">
+            {% for a in cell.block.appointments %}
+            <a class="appt st-{{ a.status }}" href="{% url 'admin:scheduling_appointment_change' a.pk %}">
+              <span class="t">{{ a.start_at|time:"H:i" }}–{{ a.end_at|time:"H:i" }}</span>
+              <span class="n">{{ a.patient.full_name }}</span>
+              <span class="s">{{ a.service.name }} · {{ a.get_status_display }}</span>
+            </a>
+            {% endfor %}
+          </td>
+        {% elif cell.kind == "open" %}
+          <td class="cal-open">{% if can_add %}<a href="{{ quick_url }}?date={{ cell.start|date:'Y-m-d' }}&amp;time={{ cell.start|time:'H:i' }}&amp;provider={{ cell.provider_id }}" class="add" title="{% translate 'Book this time' %}">+</a>{% endif %}</td>
+        {% elif cell.kind == "closed" %}
+          <td class="cal-closed"></td>
+        {% endif %}
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="cal-legend">
+  <span class="appt st-booked">{% translate "booked" %}</span>
+  <span class="appt st-confirmed">{% translate "confirmed" %}</span>
+  <span class="appt st-completed">{% translate "completed" %}</span>
+  <span class="appt st-no_show">{% translate "no-show" %}</span>
+</p>
+{% else %}
+<p>{% translate "No active doctors. Add one under Doctors." %}</p>
+{% endif %}
+{% endblock %}

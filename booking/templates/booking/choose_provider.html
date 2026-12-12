@@ -1,0 +1,16 @@
+{% extends "booking/base.html" %}{% load i18n %}
+{% block content %}
+{% include "booking/_steps.html" %}
+<p class="back"><a href="{% url 'booking:start' %}">{% translate "Back" %}</a></p>
+<h1>{% translate "Choose a doctor" %}</h1>
+<p class="muted">{{ service.name }}</p>
+<ul class="choices">
+  <li><a class="choice choice-any" href="{% url 'booking:slots' service.pk 'any' %}">
+    <strong>{% translate "First available doctor" %}</strong>
+    <span class="muted">{% translate "Shows the most free times" %}</span>
+  </a></li>
+  {% for provider in providers %}
+  <li><a class="choice" href="{% url 'booking:slots' service.pk provider.pk %}"><strong>{{ provider.display_name }}</strong></a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

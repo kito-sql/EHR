@@ -1,0 +1,16 @@
+{% extends "booking/base.html" %}{% load i18n %}
+{% block title %}{% translate "Change the time" %}{% endblock %}
+{% block content %}
+<p class="back"><a href="{% url 'booking:manage' token %}">{% translate "Back" %}</a></p>
+<h1>{% translate "Change the time" %}</h1>
+<p class="muted">{% translate "Current time:" %} <strong>{{ appointment.start_at|date:"l j F" }}</strong> · <span dir="ltr">{{ appointment.start_at|time:"H:i" }}</span></p>
+{% if pending %}
+<form method="post" class="summary confirm">
+  {% csrf_token %}
+  <input type="hidden" name="when" value="{{ pending|date:'YmdHi' }}">
+  <p>{% translate "New time:" %} <strong>{{ pending|date:"l j F" }}</strong> · <span dir="ltr">{{ pending|time:"H:i" }}</span></p>
+  <button type="submit" class="btn">{% translate "Confirm the new time" %}</button>
+</form>
+{% endif %}
+{% include "booking/_day_picker.html" with mode="move" %}
+{% endblock %}

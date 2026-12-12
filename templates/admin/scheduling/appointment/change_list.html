@@ -1,0 +1,7 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+{% block object-tools-items %}
+  <li><a href="{% url 'admin:scheduling_appointment_calendar' %}">{% translate "Calendar" %}</a></li>
+  {% if has_add_permission %}<li><a href="{% url 'admin:scheduling_appointment_quick' %}">{% translate "Quick booking" %}</a></li>{% endif %}
+  {{ block.super }}
+{% endblock %}

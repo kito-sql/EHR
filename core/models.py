@@ -43,6 +43,12 @@ class ClinicSettings(models.Model):
         help_text=_("Patients cannot book online closer than this to the start time."),
     )
 
+    require_sms_consent_checkbox = models.BooleanField(
+        _("require SMS consent checkbox"), default=True,
+        help_text=_("Patients must tick 'I agree to receive SMS about this appointment'. "
+                    "Ask the clinic's lawyer whether a notice alone is enough."),
+    )
+
     # Reminder rules (used from milestone c)
     send_window_start = models.TimeField(_("send SMS from"), default=time(8, 0))
     send_window_end = models.TimeField(_("send SMS until"), default=time(20, 0))
