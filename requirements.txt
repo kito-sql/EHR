@@ -1,0 +1,7 @@
+# Runtime dependencies. Keep this list short; every entry is justified in README.md#dependencies.
+# Pins are exact; bump patch releases monthly (security) — see docs/RUNBOOK.md "Updating".
+Django==5.2.8            # web framework, 5.2 LTS (supported until April 2028)
+psycopg[binary]==3.2.12  # PostgreSQL driver
+gunicorn==23.0.0         # production WSGI server
+django-otp==1.6.1        # optional TOTP two-factor login for staff
+qrcode==8.2              # renders the TOTP enrolment QR code in the admin (used by django-otp)

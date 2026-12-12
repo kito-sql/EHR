@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+*.sqlite3
+/staticfiles/
+/media/
+/backups/
+*.age
+*.dump
+.coverage
+htmlcov/
+.idea/
+.vscode/

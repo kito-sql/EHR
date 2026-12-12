@@ -1,0 +1,3 @@
+-r requirements.txt
+# Development / test only — never installed in production images.
+Faker==37.12.0           # fake names and phone numbers for seed data (no real patient data in dev)
